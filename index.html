@@ -330,9 +330,13 @@ footer{margin-top:56px;padding-top:18px;border-top:3px dashed var(--ink-soft);co
 @media (prefers-reduced-motion:reduce){.cast.a-jump,.cast.a-stretch,.cast.a-pop,.cast.a-talk,.prop,.float{animation:none}}
 
 /* Room tiles */
-.rooms{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:22px}
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
 @media (max-width:860px){.rooms{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .room{border:var(--edge);border-radius:20px;background:var(--paper);padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:4px 4px 0 var(--ink);font-family:var(--display);font-weight:800;font-size:1.02rem;line-height:1.15;text-align:center;transition:transform .12s}
+.subrooms{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.subrooms[hidden]{display:none}
+.subrooms .sub{border:var(--edge);border-radius:999px;background:var(--paper);padding:8px 16px;font-family:var(--display);font-weight:800;font-size:1rem;box-shadow:3px 3px 0 var(--ink)}
+.subrooms .sub[aria-selected="true"]{background:var(--gold)}
 .room:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
 .room svg{width:52px;height:52px}
 .room[aria-selected="true"]{background:var(--gold)}
@@ -687,29 +691,18 @@ footer{margin-top:56px;padding-top:18px;border-top:3px dashed var(--ink-soft);co
   </div>
 
   <!-- ROOMS: big buttons right under the TV -->
-  <nav class="rooms" role="tablist" aria-label="Rooms">
-    <button class="room" role="tab" type="button" data-room="shows" aria-selected="true">
+  <nav class="rooms" role="tablist" aria-label="Sections">
+    <button class="room" role="tab" type="button" data-group="shows" aria-selected="true">
       <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="5" y="12" width="42" height="30" rx="7" fill="#FF4F8B" stroke="#1F2A44" stroke-width="3"/><rect x="11" y="18" width="30" height="18" rx="4" fill="#C4E8F1" stroke="#1F2A44" stroke-width="2"/><path d="M20 12 L14 4 M32 12 L38 4" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/><path d="M23 22 L31 27 L23 32 Z" fill="#1F2A44"/></svg>
       <span data-i="navShows"></span></button>
-    <button class="room" role="tab" type="button" data-room="paint" aria-selected="false">
-      <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M8 40 Q6 18 26 10 Q46 6 46 24 Q46 34 36 32 Q30 31 31 37 Q32 44 22 44 Q10 45 8 40Z" fill="#FFE7A3" stroke="#1F2A44" stroke-width="3"/><circle cx="18" cy="24" r="4" fill="#FF4F8B"/><circle cx="27" cy="17" r="4" fill="#0E9E9E"/><circle cx="37" cy="20" r="4" fill="#6DBA45"/><circle cx="17" cy="35" r="4" fill="#8B5CF6"/></svg>
-      <span data-i="navPaint"></span></button>
-    <button class="room" role="tab" type="button" data-room="craft" aria-selected="false">
-      <svg viewBox="0 0 52 52" aria-hidden="true"><polygon points="6,16 46,16 26,44" fill="#fff" stroke="#1F2A44" stroke-width="3" stroke-linejoin="round"/><polygon points="6,16 2,34 14,28" fill="#1F2A44"/><polygon points="46,16 50,34 38,28" fill="#1F2A44"/><circle cx="20" cy="24" r="2.5" fill="#1F2A44"/><circle cx="32" cy="24" r="2.5" fill="#1F2A44"/><ellipse cx="26" cy="36" rx="4" ry="3" fill="#1F2A44"/></svg>
-      <span data-i="navCraft"></span></button>
-    <button class="room" role="tab" type="button" data-room="rhyme" aria-selected="false">
-      <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M20 38 V12 L42 7 V33" fill="none" stroke="#1F2A44" stroke-width="4" stroke-linejoin="round"/><ellipse cx="15" cy="38" rx="7" ry="5.5" fill="#FF4F8B" stroke="#1F2A44" stroke-width="3"/><ellipse cx="37" cy="33" rx="7" ry="5.5" fill="#F5B700" stroke="#1F2A44" stroke-width="3"/></svg>
-      <span data-i="navRhyme"></span></button>
-    <button class="room bedtile" role="tab" type="button" data-room="bed" aria-selected="false">
-      <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M34 6 A20 20 0 1 0 46 34 A16 16 0 1 1 34 6 Z" fill="#FFE7A3" stroke="#1F2A44" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="14" r="2.5" fill="#F5B700"/><circle cx="46" cy="22" r="1.8" fill="#F5B700"/></svg>
-      <span data-i="navBed"></span></button>
-    <button class="room" role="tab" type="button" data-room="hunt" aria-selected="false">
-      <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="7" y="22" width="38" height="22" rx="4" fill="#A0612B" stroke="#1F2A44" stroke-width="3"/><path d="M7 22 Q26 2 45 22 Z" fill="#C27C3E" stroke="#1F2A44" stroke-width="3" stroke-linejoin="round"/><rect x="22" y="18" width="8" height="14" rx="2" fill="#F5B700" stroke="#1F2A44" stroke-width="2"/><circle cx="26" cy="27" r="2" fill="#1F2A44"/></svg>
-      <span data-i="navHunt"></span></button>
-    <button class="room" role="tab" type="button" data-room="games" aria-selected="false">
+    <button class="room" role="tab" type="button" data-group="games" aria-selected="false">
       <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="16" width="44" height="26" rx="12" fill="#7AD3A5" stroke="#1F2A44" stroke-width="3"/><path d="M15 23 V35 M9 29 H21" stroke="#1F2A44" stroke-width="3.5" stroke-linecap="round"/><circle cx="35" cy="26" r="3" fill="#FF4F8B" stroke="#1F2A44" stroke-width="2"/><circle cx="41" cy="32" r="3" fill="#FFD23F" stroke="#1F2A44" stroke-width="2"/></svg>
       <span data-i="navGames"></span></button>
+    <button class="room" role="tab" type="button" data-group="stories" aria-selected="false">
+      <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M5 12 Q15 7 26 14 V44 Q15 38 5 43Z" fill="#7AD3A5" stroke="#1F2A44" stroke-width="3" stroke-linejoin="round"/><path d="M47 12 Q37 7 26 14 V44 Q37 38 47 43Z" fill="#FFD23F" stroke="#1F2A44" stroke-width="3" stroke-linejoin="round"/><path d="M12 22 Q17 20 21 23 M12 30 Q17 28 21 31 M31 23 Q35 20 40 22 M31 31 Q35 28 40 30" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <span data-i="navStories"></span></button>
   </nav>
+  <nav class="subrooms" id="subRooms" role="tablist" aria-label="More" hidden></nav>
 
   <div class="panel">
     <!-- SHOWS + FRIENDS -->
@@ -868,10 +861,6 @@ footer{margin-top:56px;padding-top:18px;border-top:3px dashed var(--ink-soft);co
     <!-- GAMES -->
     <section data-panel="games" hidden>
       <div class="sec-head"><h2 data-i="navGames"></h2><span class="tag" data-i="ages"></span></div>
-      <div class="gpick" role="tablist" id="gPick">
-        <button class="btn" type="button" data-game="hide" aria-pressed="true"></button>
-        <button class="btn" type="button" data-game="fill" aria-pressed="false"></button>
-      </div>
       <div class="gbox" id="gHide">
         <div class="gpick" id="hideTheme"><button class="btn" type="button" data-theme="lake"></button><button class="btn" type="button" data-theme="play"></button><button class="btn" type="button" data-theme="home"></button></div>
         <p class="huntmsg" id="hideMsg" aria-live="polite"></p>
@@ -1149,7 +1138,7 @@ T.hi = {
 };
 
 Object.assign(T.en,{
-  navGames:'Games', navBed:'Bedtime', navHunt:'Treasure Hunt', myKey:'MyKey', again2:'Hide a new treasure',
+  navStories:'Stories', navGames:'Games', navBed:'Bedtime', navHunt:'Treasure Hunt', myKey:'MyKey', again2:'Hide a new treasure',
   bonusTitle:'Treasure crafts', bonusSub:'Find treasure in the Treasure Hunt to unlock these.', bonusLocked:'Find a treasure to unlock this craft.', goHunt:'Go to Treasure Hunt', goCraft:'Do this craft',
   huntIntro:'A treasure chest is hidden somewhere on Rangoli Island. Tap the bushes, rocks and boats to find it!',
   chestFound:'You found the treasure chest! It is locked. Now find MyKey to open it.',
@@ -1170,7 +1159,7 @@ Object.assign(T.en,{
   }
 });
 Object.assign(T.ta,{
-  navGames:'விளையாட்டுகள்', navBed:'தூங்கும் நேரம்', navHunt:'புதையல் வேட்டை', myKey:'MyKey', again2:'புதிய புதையலை ஒளி',
+  navStories:'கதைகள்', navGames:'விளையாட்டுகள்', navBed:'தூங்கும் நேரம்', navHunt:'புதையல் வேட்டை', myKey:'MyKey', again2:'புதிய புதையலை ஒளி',
   bonusTitle:'புதையல் கைவினைகள்', bonusSub:'புதையல் வேட்டையில் புதையல் கண்டுபிடித்து இவற்றைத் திறங்கள்.', bonusLocked:'இந்தக் கைவினையைத் திறக்க ஒரு புதையலைக் கண்டுபிடியுங்கள்.', goHunt:'புதையல் வேட்டைக்குச் செல்', goCraft:'இந்தக் கைவினையைச் செய்',
   huntIntro:'ரங்கோலித் தீவில் எங்கோ ஒரு புதையல் பெட்டி ஒளிந்திருக்கிறது. புதர், பாறை, படகு எல்லாவற்றையும் தொட்டுத் தேடுங்கள்!',
   chestFound:'புதையல் பெட்டி கிடைத்தது! அது பூட்டியிருக்கிறது. இப்போது MyKey-ஐத் தேடுங்கள்.',
@@ -1191,7 +1180,7 @@ Object.assign(T.ta,{
   }
 });
 Object.assign(T.kn,{
-  navGames:'ಆಟಗಳು', navBed:'ಮಲಗುವ ಹೊತ್ತು', navHunt:'ನಿಧಿ ಹುಡುಕಾಟ', myKey:'MyKey', again2:'ಹೊಸ ನಿಧಿ ಅಡಗಿಸು',
+  navStories:'ಕಥೆಗಳು', navGames:'ಆಟಗಳು', navBed:'ಮಲಗುವ ಹೊತ್ತು', navHunt:'ನಿಧಿ ಹುಡುಕಾಟ', myKey:'MyKey', again2:'ಹೊಸ ನಿಧಿ ಅಡಗಿಸು',
   bonusTitle:'ನಿಧಿ ಕರಕುಶಲಗಳು', bonusSub:'ನಿಧಿ ಹುಡುಕಾಟದಲ್ಲಿ ನಿಧಿ ಹುಡುಕಿ ಇವನ್ನು ತೆರೆಯಿರಿ.', bonusLocked:'ಈ ಕರಕುಶಲ ತೆರೆಯಲು ಒಂದು ನಿಧಿ ಹುಡುಕಿ.', goHunt:'ನಿಧಿ ಹುಡುಕಾಟಕ್ಕೆ ಹೋಗು', goCraft:'ಈ ಕರಕುಶಲ ಮಾಡು',
   huntIntro:'ರಂಗೋಲಿ ದ್ವೀಪದಲ್ಲಿ ಎಲ್ಲೋ ಒಂದು ನಿಧಿ ಪೆಟ್ಟಿಗೆ ಅಡಗಿದೆ. ಪೊದೆ, ಬಂಡೆ, ದೋಣಿ ಎಲ್ಲವನ್ನೂ ಮುಟ್ಟಿ ಹುಡುಕಿ!',
   chestFound:'ನಿಧಿ ಪೆಟ್ಟಿಗೆ ಸಿಕ್ಕಿತು! ಅದಕ್ಕೆ ಬೀಗ ಇದೆ. ಈಗ MyKey ಹುಡುಕಿ.',
@@ -1212,7 +1201,7 @@ Object.assign(T.kn,{
   }
 });
 Object.assign(T.hi,{
-  navGames:'खेल', navBed:'सोने का समय', navHunt:'खज़ाने की खोज', myKey:'MyKey', again2:'नया खज़ाना छिपाओ',
+  navStories:'कहानियाँ', navGames:'खेल', navBed:'सोने का समय', navHunt:'खज़ाने की खोज', myKey:'MyKey', again2:'नया खज़ाना छिपाओ',
   bonusTitle:'खज़ाने वाले क्राफ़्ट', bonusSub:'खज़ाने की खोज में खज़ाना ढूँढकर इन्हें खोलो।', bonusLocked:'यह क्राफ़्ट खोलने के लिए खज़ाना ढूँढो।', goHunt:'खज़ाने की खोज पर चलो', goCraft:'यह क्राफ़्ट करो',
   huntIntro:'रंगोली द्वीप पर कहीं एक खज़ाने का संदूक छिपा है। झाड़ी, पत्थर, नाव, सबको छूकर ढूँढो!',
   chestFound:'खज़ाने का संदूक मिल गया! पर उस पर ताला है। अब MyKey ढूँढो।',
@@ -1548,15 +1537,29 @@ $('#prevShow').onclick = () => startShow(showNav(-1));
 /* ---------- Rooms ---------- */
 let room = 'shows';
 try { const r = localStorage.getItem('mykey-room'); if (r) room = r; } catch(e){}
+const GROUPS = {shows:['shows'], games:['paint','craft','hunt','hide','fill'], stories:['bed','rhyme']};
+const PANEL_OF = {hide:'games', fill:'games'}, LAST = {};
+function subLabel(r){ const t = T[lang], g = gt(); return {paint:t.navPaint, craft:t.navCraft, hunt:t.navHunt, hide:g.gHide, fill:g.gFill, bed:t.navBed, rhyme:t.navRhyme}[r] || r; }
+function renderSub(){
+  const g = Object.keys(GROUPS).find(k => GROUPS[k].includes(room)), bar = $('#subRooms');
+  if (!g || GROUPS[g].length < 2){ bar.hidden = true; bar.innerHTML = ''; return; }
+  bar.hidden = false;
+  bar.innerHTML = GROUPS[g].map(r => `<button class="sub" role="tab" type="button" data-room="${r}" aria-selected="${r === room}">${esc(subLabel(r))}</button>`).join('');
+}
 function openRoom(r, scroll){
+  if (r === 'games') r = 'hide';
   room = r; try { localStorage.setItem('mykey-room', r); } catch(e){}
-  document.querySelectorAll('.room').forEach(b => b.setAttribute('aria-selected', b.dataset.room === r));
-  document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== r);
+  const g = Object.keys(GROUPS).find(k => GROUPS[k].includes(r)); if (g) LAST[g] = r;
+  document.querySelectorAll('.room').forEach(b => b.setAttribute('aria-selected', b.dataset.group === g));
+  renderSub();
+  document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== (PANEL_OF[r] || r));
+  if (r === 'hide' || r === 'fill') setGame(r, false);
   if (r !== 'bed') stopBedReading();
-  if (r === 'games' && scroll) gamesOpened();
+  if (scroll && (r === 'hide' || r === 'fill')) gamesOpened();
   if (scroll) document.querySelector('.panel').scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block:'start'});
 }
-document.querySelectorAll('.room').forEach(b => b.onclick = () => openRoom(b.dataset.room, true));
+document.querySelectorAll('.room').forEach(b => b.onclick = () => openRoom(LAST[b.dataset.group] || GROUPS[b.dataset.group][0], true));
+$('#subRooms').addEventListener('click', e => { const b = e.target.closest('[data-room]'); if (b) openRoom(b.dataset.room, true); });
 $('#grownBtn').onclick = () => openRoom('grown', true);
 $('#showGrid').addEventListener('click', e => {
   const b = e.target.closest('.show'); if (!b) return;
@@ -1743,16 +1746,12 @@ $('#fillHear').onclick = () => { const a = AUDIO.en && AUDIO.en['gp' + FI]; if (
 function setGame(g, speak){
   GAME = g;
   $('#gHide').hidden = g !== 'hide'; $('#gFill').hidden = g !== 'fill';
-  document.querySelectorAll('#gPick [data-game]').forEach(b => b.setAttribute('aria-pressed', b.dataset.game === g));
   if (speak){ const t = gt(); if (g === 'hide') gsay(t.hsIntro, 'g_hs'); else gsay(t.fillIntro, 'g_fill'); }
 }
-$('#gPick').addEventListener('click', e => { const b = e.target.closest('[data-game]'); if (b) setGame(b.dataset.game, true); });
 $('#hideTheme').addEventListener('click', e => { const b = e.target.closest('[data-theme]'); if (!b) return; HTH = b.dataset.theme; newHide(); gsay(gt().hsIntro, 'g_hs'); });
 function renderGames(){
   const t = gt();
   document.querySelectorAll('#hideTheme [data-theme]').forEach(b => { b.textContent = t.themes[b.dataset.theme]; b.setAttribute('aria-pressed', b.dataset.theme === HTH); });
-  document.querySelector('#gPick [data-game="hide"]').textContent = t.gHide;
-  document.querySelector('#gPick [data-game="fill"]').textContent = t.gFill;
   renderHide(); renderFill();
 }
 function gamesOpened(){ const t = gt(); if (GAME === 'hide') gsay(t.hsIntro, 'g_hs'); else gsay(t.fillIntro, 'g_fill'); }
@@ -1777,7 +1776,7 @@ function render(){
     </article>`).join('');
   $('#promises').innerHTML = t.promises.map(p => { const [a,b] = firstSentence(p); return `<div class="promise"><b>${esc(a)}</b>${esc(b)}</div>`; }).join('');
   stopSinging(); stopBedReading();
-  drawStep(); drawBed(false); drawRhyme(); drawPaint(); drawDessert(); renderCrafts(); renderHunt(); renderGames();
+  drawStep(); drawBed(false); drawRhyme(); drawPaint(); drawDessert(); renderCrafts(); renderHunt(); renderGames(); renderSub();
   // restart the current show in the new language
   if (TV.playing && TV.beat >= 0) playBeat(); else if (TV.beat >= 0) { const b = beatsOf(TV.show)[TV.beat]; $('#capLine').textContent = b.line; }
 }
@@ -2484,7 +2483,7 @@ function kenBurns(svg, p){ if (!svg || reduceMotion) return; const [x,y] = KB[p 
 /* ---------- Boot: the channel starts playing as soon as you arrive ---------- */
 if (!H.phase) newHunt(true);
 paintControls();
-openRoom(['shows','paint','craft','rhyme','bed','hunt','grown'].includes(room) ? room : 'shows', false);
+openRoom(['shows','paint','craft','rhyme','bed','hunt','hide','fill','grown'].includes(room) ? room : 'shows', false);
 render();
 window.__booted = true;
 updateLangs();
