@@ -380,6 +380,7 @@ footer{margin-top:56px;padding-top:18px;border-top:3px dashed var(--ink-soft);co
 #hideSvg .wig{animation:spotwig .6s 2}
 @keyframes spotwig{25%{transform:translateX(-5px) rotate(-2deg)}75%{transform:translateX(5px) rotate(2deg)}}
 @media (prefers-reduced-motion:reduce){#hideSvg .kid,#hideSvg .wig{animation:none}.fillsent .bl.next,.fillsent .ch.new,.fillkeys .btn.bad{animation:none}}
+#bdayTop:not(:empty){margin:14px 0 20px}
 #cakeSvg{width:100%;height:auto;display:block;border-radius:14px;touch-action:manipulation}
 #cakeSvg .candle,#cakeSvg .guest{cursor:pointer}
 #cakeSvg .flame{transform-box:fill-box;transform-origin:50% 100%;transition:transform .08s}
@@ -639,6 +640,7 @@ footer{margin-top:56px;padding-top:18px;border-top:3px dashed var(--ink-soft);co
   </header>
 
   <!-- ON AIR: autoplays mini-episodes, one show after another -->
+  <div id="bdayTop"></div>
   <div class="tv" id="onair">
     <div class="screen">
       <svg viewBox="0 0 800 400" role="img" aria-label="Rangoli Island with Myrah, Kiyarah, Komodo, Dalmation, Animation and Professor Flance">
@@ -1578,7 +1580,7 @@ function openRoom(r, scroll){
   const g = Object.keys(GROUPS).find(k => GROUPS[k].includes(r)); if (g) LAST[g] = r;
   document.querySelectorAll('.room').forEach(b => b.setAttribute('aria-selected', b.dataset.group === g));
   renderSub();
-  document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== (PANEL_OF[r] || r));
+  document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.top ? false : p.dataset.panel !== (PANEL_OF[r] || r));
   if (r === 'hide' || r === 'fill') setGame(r, false);
   if (r !== 'bed') stopBedReading();
   if (r !== 'cake') stopMic();
@@ -2691,6 +2693,16 @@ const KB = [[30,60],[70,40],[50,70],[25,35],[75,65],[60,55],[40,45]];
 function kenBurns(svg, p){ if (!svg || reduceMotion) return; const [x,y] = KB[p % KB.length]; svg.style.setProperty('--ox', x + '%'); svg.style.setProperty('--oy', y + '%'); svg.classList.add('kb'); }
 
 /* ---------- Boot: the channel starts playing as soon as you arrive ---------- */
+/* Birthday week (17-24 Dec 2026): Myrah's cake sits at the very top of the page */
+(function(){
+  const n = new Date(), d = n.getFullYear() * 10000 + (n.getMonth() + 1) * 100 + n.getDate();
+  if (d < 20261217 || d > 20261224) return;
+  const sec = document.querySelector('[data-panel="cake"]'); if (!sec) return;
+  sec.dataset.top = '1'; $('#bdayTop').appendChild(sec); sec.hidden = false;
+  GROUPS.games = GROUPS.games.filter(r => r !== 'cake');
+  if (room === 'cake') room = 'shows';
+  newCake(0);
+})();
 if (!H.phase) newHunt(true);
 paintControls();
 openRoom(['shows','paint','craft','rhyme','bed','hunt','hide','fill','cake','grown'].includes(room) ? room : 'shows', false);
@@ -2707,6 +2719,7 @@ paintStart();
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', paintStart));
 $('#startBtn').onclick = () => {
   $('#startBtn').hidden = true;
+  if (document.querySelector('[data-top]')) setTimeout(cakeOpened, 300);
   unlockAudio();
   TV.sound = true; TV.playing = true; paintControls();
   clearTV(); TV.show = 0; TV.beat = -1;
