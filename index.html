@@ -1512,7 +1512,8 @@ for (const l of Object.keys(T)){
   t.roles = [...t.roles]; t.roles[7] = g.role; t.friends = [...t.friends]; t.friends[7] = g.friend;
 }
 
-const SHOW_ORDER = [10,0,9,1,2,3,4,5,6,7,8]; // newest special first, Goa second
+const NEWEST = SHOWS.length - 1;
+const SHOW_ORDER = SHOWS.map((_, i) => i).reverse(); // newest first, always: new shows are appended to SHOWS and lead the line-up automatically
 const showNav = d => SHOW_ORDER[(SHOW_ORDER.indexOf(TV.show) + d + SHOW_ORDER.length) % SHOW_ORDER.length];
 const TV = {show:0, beat:-1, playing:true, sound:false, timer:null};
 // Only cut the voice if the TV is the one speaking. Rhymes, bedtime stories and the dessert maker speak while the TV carries on silently.
@@ -2057,13 +2058,13 @@ function render(){
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   document.querySelectorAll('[data-i]').forEach(el => { const v = t[el.dataset.i]; if (typeof v === 'string') el.textContent = v; });
-  $('#showGrid').innerHTML = SHOWS.map((s,i) => `
+  $('#showGrid').innerHTML = SHOW_ORDER.map(i => { const s = SHOWS[i]; return `
     <button class="show${s.night?' night':''}" type="button" data-show="${i}" aria-current="${i===TV.show}">
       <div class="row"><span class="tag">${esc(s.night ? t.appaSkill : t.skills[i])}</span><span class="mins">${esc(t.mins(s.mins))}</span></div>
       <h3>${esc(s.name)}</h3>
       <p>${esc(s.night ? t.appaShow : t.shows[i])}</p>
       <div class="faces">${s.night ? '' : s.cast.map(c => mini(c)).join('')}</div>
-    </button>`).join('');
+    </button>`; }).join('');
   $('#friendGrid').innerHTML = CAST.map((c,i) => `
     <article class="friend">
       <div class="pic" style="background:${c.bg}">${mini(i,92,116)}</div>
@@ -2794,7 +2795,7 @@ openRoom(['shows','paint','craft','rhyme','bed','hunt','hide','fill','cake','pop
 render();
 window.__booted = true;
 updateLangs();
-startShow(window.__bday ? 10 : 0);
+startShow(window.__bday ? 10 : NEWEST);
 
 /* ---------- Tap to start: browsers only allow sound after a tap ---------- */
 const START = {en:'Tap to play', ta:'தொடங்கத் தட்டவும்', kn:'ಪ್ರಾರಂಭಿಸಲು ಒತ್ತಿ', hi:'शुरू करने के लिए दबाएँ'};
@@ -2807,9 +2808,9 @@ $('#startBtn').onclick = () => {
   if (document.querySelector('[data-top]')) setTimeout(cakeOpened, 300);
   unlockAudio();
   TV.sound = true; TV.playing = true; paintControls();
-  clearTV(); TV.show = 0; TV.beat = -1;
+  clearTV(); TV.show = NEWEST; TV.beat = -1;
   // say hello inside the tap (phones need speech to start from a tap), then begin the first show
-  const go = () => startShow(0);
+  const go = () => startShow(window.__bday ? 10 : NEWEST);
   chime();
   if (!say(HELLO[lang], {clip:'hello', rate:.92, pitch:1.1, done:go})) go();
 };
