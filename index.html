@@ -160,7 +160,7 @@ nav.jump a:hover{background:var(--pink-soft)}
 .cast{transition:opacity .45s ease}
 .show[data-show="0"]{order:-2}
 .show[data-show="9"]{order:-1}
-.cast.dim{opacity:.28}
+.cast.dim{opacity:1}
 #goaBg{display:none!important}
 .cast[data-c="6"]{display:none}
 .cast[data-c="7"]{display:none}
@@ -203,7 +203,8 @@ section{margin-top:56px;scroll-margin-top:16px}
 .show .mins{font-variant-numeric:tabular-nums;font-weight:800;font-size:.9rem;color:var(--ink-soft)}
 .show .faces{display:flex;gap:2px;height:44px}
 .show .faces svg{width:36px;height:44px}
-.show p{font-size:.97rem}
+.show p,.show .faces{display:none}
+.show{padding:10px 14px;gap:4px}.show h3{font-size:1.05rem;line-height:1.2}.show .row .tag{font-size:.72rem}.show .mins{font-size:.78rem}
 
 .friend{background:var(--paper);border:var(--edge);border-radius:var(--r);display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px}
 .friend .pic{height:120px;border-radius:12px;display:grid;place-items:center}
