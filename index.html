@@ -2027,7 +2027,8 @@ async function startMic(){
   const t = gt(); unlockAudio();
   try {
     const stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
-    const ac = new (window.AudioContext || window.webkitAudioContext)(), src = ac.createMediaStreamSource(stream), an = ac.createAnalyser();
+    const ac = new (window.AudioContext || window.webkitAudioContext)(); try { if (ac.state === 'suspended') await ac.resume(); } catch(e){}
+    const src = ac.createMediaStreamSource(stream), an = ac.createAnalyser();
     an.fftSize = 1024; src.connect(an); const buf = new Uint8Array(an.fftSize);
     mic = {stream, ac, raf:0, base:null, samples:[], blow:0, last:performance.now()}; renderCake();
     const loop = () => {
@@ -2036,12 +2037,14 @@ async function startMic(){
       const now = performance.now(), dt = now - mic.last; mic.last = now;
       if (mic.base === null){ mic.samples.push(rms); if (mic.samples.length > 30) mic.base = mic.samples.reduce((a,b) => a + b, 0) / mic.samples.length; }
       else {
-        const thr = Math.max(mic.base * 3, .06), lvl = Math.min(1, rms / (thr * 2));
+        // laptop microphones hear a blow much more quietly than a phone does, so the bar is set relative to the room's own noise
+        const thr = Math.max(mic.base * 2.5, mic.base + .008, .012), lvl = Math.min(1, rms / (thr * 2));
+        if (rms < thr) mic.base = mic.base * .98 + rms * .02;
         document.querySelectorAll('#cakeSvg .flame').forEach(f => f.style.transform = `skewX(${-lvl * 25}deg) scaleY(${1 - lvl * .3})`);
         if (rms > thr){ mic.blow += dt; if (mic.blow > 180){ mic.blow = 0; const left = CANDLE_X.map((_,i) => i).filter(i => !CKS.out.includes(i)); if (left.length) blowOut(left[Math.floor(Math.random()*left.length)]); } }
         else mic.blow = Math.max(0, mic.blow - dt);
       }
-      mic.raf = requestAnimationFrame(loop);
+      if (mic) mic.raf = requestAnimationFrame(loop);
     };
     loop();
   } catch(e){ mic = null; renderCake(t.micFail); gsay(t.micFail, 'c_micfail'); }
