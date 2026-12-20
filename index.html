@@ -336,6 +336,13 @@ footer{margin-top:56px;padding-top:18px;border-top:3px dashed var(--ink-soft);co
 /* Room tiles */
 .rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
 /* Calmshet world */
+body.wfull{overflow:hidden}
+section[data-panel="world"]:not([hidden]){position:fixed;inset:0;z-index:100;background:#DDF2F8;display:flex;flex-direction:column;padding:10px 12px 12px;overflow:auto}
+.wtop{display:flex;align-items:center;gap:12px;margin-bottom:8px}.wtop h2{margin:0;font-size:1.4rem}
+section[data-panel="world"]:not([hidden]) .gbox{flex:1;display:flex;flex-direction:column;min-height:0}
+section[data-panel="world"]:not([hidden]) #worldSvg{flex:1;min-height:0;max-height:none;height:100%}
+section[data-panel="world"]:not([hidden]) #wgame:not([hidden]){flex:1;display:flex;flex-direction:column;min-height:0}
+section[data-panel="world"]:not([hidden]) #wgame #wgSvg{flex:1;min-height:0;max-height:none;height:100%}
 .wgrid{position:relative}
 #worldSvg[hidden],#wgame[hidden]{display:none!important}
 #worldSvg,#wgSvg{display:block;width:100%;height:auto;max-height:70vh;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -974,7 +981,7 @@ footer{margin-top:56px;padding-top:18px;border-top:3px dashed var(--ink-soft);co
 
     <!-- CALMSHET WORLD -->
     <section data-panel="world" hidden>
-      <div class="sec-head"><h2 data-i="navWorld"></h2></div>
+      <div class="wtop"><button class="btn" type="button" id="wExit" data-i="back"></button><h2 data-i="navWorld"></h2></div>
       <div class="gbox">
         <p class="huntmsg" id="worldMsg" aria-live="polite"></p>
         <svg id="worldSvg" viewBox="-110 -80 1220 790" role="group" aria-label="Calmshet village"></svg>
@@ -1728,6 +1735,9 @@ function openRoom(r, scroll){
   if (r !== 'bed') stopBedReading();
   if (r !== 'cake') stopMic();
   if (r === 'world') worldOpened(); else stopWorld();
+  document.body.classList.toggle('wfull', r === 'world');
+  if (r === 'world'){ try { const e = document.documentElement; if (!document.fullscreenElement && e.requestFullscreen) e.requestFullscreen().catch(() => {}); } catch(x){} }
+  else { try { if (document.fullscreenElement) document.exitFullscreen(); } catch(x){} }
   if (scroll && (r === 'hide' || r === 'fill')) gamesOpened();
   if (scroll && r === 'cake') cakeOpened();
   if (scroll && r === 'pop') popOpened();
@@ -3185,6 +3195,7 @@ $('#worldSvg').addEventListener('click', e => {
   WCH.filter(c => !c.still).forEach((c, i) => { c.tx = gx + (i - 1) * .5; c.ty = gy + (i % 2) * .4; c.wait = 3; c.run = false; if (!walkable(c.tx, c.ty)){ c.tx = gx; c.ty = gy; } });
 });
 $('#worldSvg').addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const sp = e.target.closest('.wspot'); if (sp){ e.preventDefault(); wAct(sp.dataset.w); } });
+$('#wExit').onclick = () => openRoom('shows', true);
 $('#wgBack').onclick = () => { wgStop(); wBusy = false; worldShow(true); setWorldMsg(wt().sub); };
 // ---------- games share one flat stage ----------
 let wg = null;
