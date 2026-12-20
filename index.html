@@ -340,7 +340,7 @@ body.wfull{overflow:hidden}
 .wzoom{display:none!important;position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px}.wzoom .btn{width:48px;height:48px;padding:0;font-size:1.5rem}.wzoom[hidden]{display:none}
 #worldSvg{touch-action:none!important;cursor:grab}
 section[data-panel="world"] .gbox{position:relative}
-.paText{flex:1 1 100%;font-size:1.1rem;font-weight:600;line-height:1.4;margin:0 0 6px;text-align:left}.rcard{background:#fff;border:var(--edge);border-radius:12px;padding:6px 12px;font-size:.9rem;text-align:left}.rcard ol{margin:2px 0 0 18px;padding:0}
+.micbar{flex:1 1 100%;height:18px;border:var(--edge);border-radius:10px;background:#fff;overflow:hidden}.micbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6DD28A,#FFD23F,#FF4F8B);transition:width .08s}.paText{flex:1 1 100%;font-size:1.1rem;font-weight:600;line-height:1.4;margin:0 0 6px;text-align:left}.rcard{background:#fff;border:var(--edge);border-radius:12px;padding:6px 12px;font-size:.9rem;text-align:left}.rcard ol{margin:2px 0 0 18px;padding:0}
 section[data-panel="world"]:not([hidden]){position:fixed;inset:0;z-index:100;background:#DDF2F8;display:flex;flex-direction:column;padding:10px 12px 12px;overflow:auto}
 .wtop{display:flex;align-items:center;gap:12px;margin-bottom:8px}.wtop h2{margin:0;font-size:1.4rem}
 section[data-panel="world"]:not([hidden]) .gbox{flex:1;display:flex;flex-direction:column;min-height:0}
@@ -3014,7 +3014,7 @@ en:{ sub:'A little village by the lake. Drag to look around. Tap a place to go t
   fmIntro:'Tap fast or tap slow. The kids run to your beat!', fmFast:'Fast! Run, run, run!', fmSlow:'Slooow… run… run…', fmCount:n => `Songs: ${n}`,
   fmWords:['Fire','in the','moun-','tain','run','run','run'],
   skIntro:'Press and hold. Let go when the bar is in the green!', skTurn:n => `${n}’s turn`, skSkips:n => `${n} skips!`, skWin:n => `${n} wins!`, skTie:'A tie! Everybody wins!', skBest:'Best throw', skThrow:'Hold to throw',
-  icIntro:'Which ice cream would you like?', icSay:'Say the magic word as LOUD as you can!', icDone:'I said it!', icYay:'Yum! Here comes your ice cream!', icMore:'Pick another',
+  icIntro:'Which ice cream would you like?', icSay:'Say the magic word as LOUD as you can!', icDone:'I said it! (tap if you cannot use the microphone)', icListen:'I’m listening… say it as LOUD as you can!', icNoMic:'No microphone? Just tap the button when you have said it!', icYay:'Yum! Here comes your ice cream!', icMore:'Pick another',
   ice:['Vanilla cone','Strawberry cone','Chocolate cone','Mango kulfi','Cassata slice','Banana sundae','Pista scoop','Rainbow sundae'],
   words:['Didindi!','Ching chang talan!','Bobbly woo!','Zimzam boing!','Kookaloo pop!','Wibble wobble!','Hippity hoppa!','Pitter patter pum!'],
   pops:['BOING!','SPLAT!','PLOP!','WHEEE!','ZOOM!','BLOOP!'] },
@@ -3025,7 +3025,7 @@ hi:{ sub:'झील किनारे एक छोटा-सा गाँव�
   fmIntro:'तेज़ टैप करो या धीरे। बच्चे तुम्हारी ताल पर दौड़ेंगे!', fmFast:'तेज़! दौड़ो, दौड़ो, दौड़ो!', fmSlow:'धीमे… दौड़ो… दौड़ो…', fmCount:n => `गाने: ${n}`,
   fmWords:['आग','लगी','पहाड़','में','दौड़ो','दौड़ो','दौड़ो'],
   skIntro:'दबाए रखो। जब पट्टी हरे में आए तब छोड़ दो!', skTurn:n => `${n} की बारी`, skSkips:n => `${n} उछाल!`, skWin:n => `${n} जीता!`, skTie:'बराबरी! सब जीते!', skBest:'सबसे अच्छा', skThrow:'दबाकर फेंको',
-  icIntro:'कौन-सी आइसक्रीम चाहिए?', icSay:'जादुई शब्द पूरी ज़ोर से बोलो!', icDone:'मैंने बोल दिया!', icYay:'मज़ेदार! लो, तुम्हारी आइसक्रीम!', icMore:'दूसरी चुनो',
+  icIntro:'कौन-सी आइसक्रीम चाहिए?', icSay:'जादुई शब्द पूरी ज़ोर से बोलो!', icDone:'मैंने बोल दिया! (माइक्रोफ़ोन न चले तो टैप करो)', icListen:'मैं सुन रहा हूँ… पूरी ज़ोर से बोलो!', icNoMic:'माइक्रोफ़ोन नहीं है? बोलने के बाद बटन दबाओ!', icYay:'मज़ेदार! लो, तुम्हारी आइसक्रीम!', icMore:'दूसरी चुनो',
   ice:['वनीला कोन','स्ट्रॉबेरी कोन','चॉकलेट कोन','आम की कुल्फ़ी','कसाटा का टुकड़ा','केला संडे','पिस्ता स्कूप','इंद्रधनुष संडे'],
   words:['दिदिंदी!','चिंग चांग तालन!','बॉबली वू!','ज़िमज़ाम बोइंग!','कूकालू पॉप!','विबल वॉबल!','हिप्पिटी हॉप्पा!','पिटर पैटर पुम!'],
   pops:['बोइंग!','छपाक!','ढप!','वाह्ह!','ज़ूम!','बुलबुल!'] }
@@ -3209,7 +3209,7 @@ function wgStart(kind, svg, msg, bar){
   wgStop(); wBusy = true; worldShow(false); wg = {kind, raf:0, timers:[], dead:false};
   $('#wgSvg').innerHTML = svg; $('#wgMsg').textContent = msg; $('#wgBar').innerHTML = bar || ''; $('#wgPlay').hidden = true; $('#wgBack').textContent = '← ' + wt().back;
 }
-function wgStop(){ if (!wg) return; wg.dead = true; cancelAnimationFrame(wg.raf); wg.timers.forEach(clearTimeout); wg = null; try { $('#wgSvg').onpointerdown = null; } catch(e){} document.onpointerup = null; document.onkeydown = null; }
+function wgStop(){ if (!wg) return; try { if (wg.cleanup) wg.cleanup(); } catch(e){} wg.dead = true; cancelAnimationFrame(wg.raf); wg.timers.forEach(clearTimeout); wg = null; try { $('#wgSvg').onpointerdown = null; } catch(e){} document.onpointerup = null; document.onkeydown = null; }
 const wgLater = (f, ms) => { const w = wg; const id = setTimeout(() => { if (w && !w.dead) f(); }, ms); if (w) w.timers.push(id); };
 const kidUse = (k, x, y, w, h, id = '', cls = '') => `<g ${id ? `id="${id}"` : ''} class="${cls}" style="transform-box:fill-box;transform-origin:50% 100%"><use href="#c-${k}" x="${x}" y="${y}" width="${w}" height="${h}"/></g>`;
 const KID = [{k:'myrah', w:84, h:133}, {k:'kiyarah', w:76, h:120}, {k:'zefu', w:72, h:98}];
@@ -3346,12 +3346,37 @@ function startShop(){
   wSay(t.icIntro, 'ic_intro');
   const pick = i => {
     const word = t.words[i]; $('#shWord').textContent = word; $('#wgMsg').textContent = t.icSay; wSay(t.icSay, 'ic_say');
-    $('#wgBar').innerHTML = `<button class="btn big" type="button" id="icSaid">${esc(t.icDone)}</button>`; wTone(300, .12, 'square', .08);
-    $('#icSaid').onclick = () => { wClip('ic' + i); wTone(500, .5, 'sine', .2, 0, 1400); wTone(900, .4, 'sine', .15, .25, 300); funnyPops(); waveRow(['sh0', 'sh1', 'sh2', 'sh3'], .28); wavePlay(2);
+    $('#wgBar').innerHTML = `<div class="micbar" aria-hidden="true"><i id="micLvl"></i></div><button class="btn big" type="button" id="icSaid">${esc(t.icDone)}</button>`; wTone(300, .12, 'square', .08);
+    let done = false;
+    const said = () => { if (done || !wg) return; done = true; if (wg.cleanup) wg.cleanup(); wClip('ic' + i); wTone(500, .5, 'sine', .2, 0, 1400); wTone(900, .4, 'sine', .15, .25, 300); funnyPops(); waveRow(['sh0', 'sh1', 'sh2', 'sh3'], .28); wavePlay(2);
       $('#shHeld').innerHTML = `<g class="wpopw big" transform="translate(150 70) scale(2)">${iceSvg(i).replace('<svg viewBox="0 0 60 80" width="60" height="80" aria-hidden="true">', '').replace('</svg>', '')}</g>`; $('#wgMsg').textContent = t.icYay; $('#shWord').textContent = word;
       $('#wgBar').innerHTML = `<button class="btn" type="button" id="icMore">${esc(t.icMore)}</button>`; $('#icMore').onclick = startShop; };
+    $('#icSaid').onclick = said;
+    // the word is spoken first as an example, then the microphone listens for a LOUD voice
+    wgLater(() => { if (!done && wg) wClip('ic' + i); }, 2900);
+    wgLater(async () => { if (done || !wg) return; $('#wgMsg').textContent = t.icListen; const ok = await wMicListen(said, l => { const e = $('#micLvl'); if (e) e.style.width = Math.round(l * 100) + '%'; }); if (!ok && !done && wg) $('#wgMsg').textContent = t.icNoMic; }, 4800);
   };
   $('#icMenu').addEventListener('click', e => { const b = e.target.closest('[data-ic]'); if (b) pick(+b.dataset.ic); });
+}
+// listen for a loud voice (works the same on phone and computer); resolves false if there is no microphone
+async function wMicListen(onLoud, onLevel){
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
+    const stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:false, autoGainControl:true}});
+    const AC = window.AudioContext || window.webkitAudioContext, ac = new AC(); try { await ac.resume(); } catch(e){}
+    const an = ac.createAnalyser(); an.fftSize = 1024; ac.createMediaStreamSource(stream).connect(an);
+    const buf = new Float32Array(an.fftSize), w = wg, t0 = performance.now(); let base = 0, n = 0, since = 0, alive = true, raf = 0;
+    const stop = () => { alive = false; cancelAnimationFrame(raf); try { stream.getTracks().forEach(t => t.stop()); ac.close(); } catch(e){} if (w) w.cleanup = null; };
+    if (w) w.cleanup = stop;
+    const loop = () => {
+      if (!alive || !wg || wg !== w){ stop(); return; } raf = requestAnimationFrame(loop);
+      an.getFloatTimeDomainData(buf); let s = 0; for (const v of buf) s += v * v; const rms = Math.sqrt(s / buf.length), now = performance.now();
+      if (now - t0 < 600){ base = (base * n + rms) / (n + 1); n++; onLevel(0); return; }   // learn how noisy the room is
+      const thr = Math.max(base * 2.8, base + .03); onLevel(Math.min(1, rms / (thr * 1.15)));
+      if (rms >= thr){ if (!since) since = now; if (now - since > 220){ stop(); onLoud(); } } else { since = 0; base = base * .99 + rms * .01; }
+    };
+    raf = requestAnimationFrame(loop); return true;
+  } catch(e){ return false; }
 }
 function funnyPops(){
   const t = wt(), fx = $('#shFx'); if (!fx) return;
