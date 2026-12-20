@@ -157,7 +157,18 @@ nav.jump a:hover{background:var(--pink-soft)}
 .tv::after{left:58%;transform:rotate(24deg)}
 .screen{border:var(--edge);border-radius:18px;overflow:hidden;background:var(--sky-2);aspect-ratio:2/1;max-width:100%}
 .screen svg{display:block;width:100%;height:100%}
-.cast{transition:opacity .45s ease}
+
+.cast{transition:opacity .45s ease,filter .8s ease}
+.cast.tint-blue{filter:hue-rotate(190deg) saturate(1.5)}.cast.tint-green{filter:hue-rotate(95deg) saturate(1.4)}.cast.tint-purple{filter:hue-rotate(255deg) saturate(1.4)}
+.cast.a-bob{animation:aBob 1.1s ease-in-out 3}@keyframes aBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(16px) rotate(-3deg)}}
+.cast.a-sleep{animation:aSleep 1.4s ease-out forwards}@keyframes aSleep{to{transform:translateY(22px) rotate(-9deg)}}
+.prop .sinkit{animation:sinkA 2.6s ease-in forwards}@keyframes sinkA{0%{transform:translateY(0)}100%{transform:translateY(120px);opacity:.2}}
+.prop .spin{animation:spinA 3s linear infinite}@keyframes spinA{to{transform:rotate(360deg)}}
+.prop .pop{animation:popA .6s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes popA{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+.prop .mixl{animation:mixL 2.2s ease-in-out forwards}.prop .mixr{animation:mixR 2.2s ease-in-out forwards}
+@keyframes mixL{to{transform:translateX(70px)}}@keyframes mixR{to{transform:translateX(-70px)}}
+@media (prefers-reduced-motion:reduce){.prop .sinkit,.prop .spin,.prop .pop,.prop .mixl,.prop .mixr,.cast.a-bob,.cast.a-sleep{animation:none}}
+
 .show[data-show="0"]{order:-2}
 .show[data-show="9"]{order:-1}
 .cast.dim{opacity:1}
@@ -1629,7 +1640,7 @@ const SHOW_ORDER = SHOWS.map((_, i) => i).reverse(); // newest first, always: ne
 const showNav = d => SHOW_ORDER[(SHOW_ORDER.indexOf(TV.show) + d + SHOW_ORDER.length) % SHOW_ORDER.length];
 const TV = {show:0, beat:-1, playing:true, sound:false, timer:null};
 // Only cut the voice if the TV is the one speaking. Rhymes, bedtime stories and the dessert maker speak while the TV carries on silently.
-function clearTV(){ clearTimeout(TV.timer); TV.timer = null; if (TV.sound) stopVoice(); }
+function clearTV(){ clearTimeout(TV.timer); TV.timer = null; clearTimeout(TV.tint); if (TV.sound) stopVoice(); }
 function beatsOf(i){
   const t = T[lang];
   if (i === 3) return EP[3].map((b,k) => ({...b, bg:(BGMAP[3]||[])[k], line:t.rhyme[k]}));
@@ -1641,7 +1652,7 @@ function setCastFocus(cast){
   document.querySelectorAll('#onair .cast').forEach(g => g.classList.toggle('dim', !cast.includes(+g.dataset.c)));
 }
 function act(map){
-  document.querySelectorAll('#onair .cast').forEach(g => { g.classList.remove('a-jump','a-stretch','a-pop','a-talk'); });
+  document.querySelectorAll('#onair .cast').forEach(g => { g.classList.remove('a-jump','a-stretch','a-pop','a-talk','a-bob','a-sleep'); });
   if (!map) return;
   void document.body.offsetWidth;
   Object.entries(map).forEach(([c,a]) => { const g = document.querySelector(`#onair .cast[data-c="${c}"]`); if (g) g.classList.add('a-'+a); });
@@ -1654,7 +1665,7 @@ function startShow(i){
   $('#progBar').style.width = '0%';
   $('#bumpName').textContent = s.name;
   $('#bumper').dataset.on = 'true';
-  $('#props').innerHTML = ''; act(null);
+  $('#props').innerHTML = ''; act(null); tintCast(null);
   $('#nightVeil').setAttribute('opacity', 0);
   $('#tvAlt').hidden = true; $('#tvAlt').innerHTML = '';
   $('#onair').classList.toggle('goa-on', !!s.goa); $('#onair').classList.toggle('bal-on', !!s.bal);
@@ -1689,7 +1700,8 @@ function playBeat(){
     $('#tvAlt').innerHTML = REAL.includes(b.page) ? decorate(bedroomSvg(b.page), 'bed', b.page) : decorate(storySvg0(b.page), 0, b.page); kenBurns($('#tvAlt svg'), b.page);
     if (!reduceMotion) $('#tvAlt svg').classList.add('fade');
   } else {
-    $('#props').innerHTML = b.p ? PROPS[b.p] : '';
+    $('#props').innerHTML = b.p ? b.p.split('+').map(k => PROPS[k] || '').join('') : '';
+    tintCast(b.t); if (b.t2) TV.tint = setTimeout(() => { tintCast(b.t2); if (b.p2) $('#props').innerHTML = PROPS[b.p2]; }, b.d2 || 3000);
     act(b.a); setScene(b.bg); camera(b);
     if (b.p && !reduceMotion) $('#props').insertAdjacentHTML('beforeend', sparkleBurst(400,125));
   }
@@ -3566,6 +3578,72 @@ function startPaati(){
 }
 Object.assign(WT.en, {paNext:'Next page', paAnother:'Another story', paNote:'Paati tells her stories in English.'});
 Object.assign(WT.hi, {paNext:'अगला पन्ना', paAnother:'एक और कहानी', paNote:'पाती अपनी कहानियाँ अंग्रेज़ी में सुनाती हैं।'});
+
+/* ---------- Pictures that match the words (every beat shows what it says) ---------- */
+const VINK = '#1F2A44', fnt = 'font-family="Baloo 2,sans-serif" font-weight="800"';
+const blob = (x, y, r, c, cls = '', st = '') => `<circle class="${cls}" style="${st}" cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${VINK}" stroke-width="3"/>`;
+const pill = (x, y, txt, c) => `<g class="float"><rect x="${x - 46}" y="${y - 20}" width="92" height="38" rx="19" fill="${c}" stroke="${VINK}" stroke-width="3"/><text x="${x}" y="${y + 8}" text-anchor="middle" ${fnt} font-size="24" fill="#fff">${txt}</text></g>`;
+Object.assign(PROPS, {
+  rock:`<g class="prop"><ellipse cx="685" cy="146" rx="42" ry="28" fill="#9AA6B8" stroke="${VINK}" stroke-width="3.5"/><path d="M662 140 q10 -10 22 -4 M690 150 q10 -8 20 -2" stroke="#7B87A0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M640 118 l-12 -10 M730 118 l12 -10" stroke="${VINK}" stroke-width="3" stroke-linecap="round"/></g>`,
+  leafspoon:`<g class="prop"><path d="M300 150 H520" stroke="#6FC9E8" stroke-width="10" stroke-linecap="round"/><g class="float"><path d="M340 140 q18 -26 46 -8 q-20 24 -46 8 z" fill="#6DBA45" stroke="${VINK}" stroke-width="3" stroke-linejoin="round"/></g><g class="sinkit"><ellipse cx="446" cy="96" rx="14" ry="8" fill="#C9CFDD" stroke="${VINK}" stroke-width="3"/><path d="M458 96 L476 90" stroke="${VINK}" stroke-width="8" stroke-linecap="round"/></g><path d="M330 168 q20 16 40 0 M426 176 q20 16 40 0" stroke="#4C9FC8" stroke-width="4" fill="none" stroke-linecap="round"/></g>`,
+  applehigh:`<g class="prop"><path d="M640 30 Q700 14 760 30" stroke="#8A5A2B" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="700" cy="40" r="15" fill="#E8573A" stroke="${VINK}" stroke-width="3"/><path d="M700 26 q4 -10 12 -10" stroke="#3E8E41" stroke-width="4" fill="none"/><g class="float"><path d="M690 140 V80 M690 80 l-9 14 M690 80 l9 14" stroke="${VINK}" stroke-width="4" fill="none" stroke-linecap="round"/></g></g>`,
+  bump:`<g class="prop">${[[470,372],[520,376],[580,372]].map(([x,y],i) => `<circle class="float" style="animation-delay:-${i*.5}s" cx="${x}" cy="${y}" r="${12 + i * 2}" fill="#E8D9BC" opacity=".9" stroke="${VINK}" stroke-width="2"/>`).join('')}<text x="525" y="188" text-anchor="middle" ${fnt} font-size="38" fill="#FFD23F" stroke="${VINK}" stroke-width="2" paint-order="stroke">BUMP!</text></g>`,
+  swoosh:`<g class="prop"><path d="M330 190 q-20 -30 0 -60 q20 -30 0 -60 M370 190 q-20 -30 0 -60 q20 -30 0 -60 M410 190 q-20 -30 0 -60 q20 -30 0 -60" stroke="#6FC9E8" stroke-width="7" fill="none" stroke-linecap="round" class="float"/><text x="370" y="52" text-anchor="middle" ${fnt} font-size="36" fill="#fff" stroke="${VINK}" stroke-width="2" paint-order="stroke">WHOOSH!</text></g>`,
+  flush:`<g class="prop"><g class="spin" style="transform-origin:380px 120px"><path d="M380 120 m0 0 a10 10 0 0 1 20 0 a22 22 0 0 1 -44 0 a36 36 0 0 1 72 0 a50 50 0 0 1 -100 0" stroke="#6FC9E8" stroke-width="7" fill="none" stroke-linecap="round"/></g><text x="380" y="46" text-anchor="middle" ${fnt} font-size="30" fill="#fff" stroke="${VINK}" stroke-width="2" paint-order="stroke">FLUSH!</text></g>`,
+  twenty:`<g class="prop"><circle cx="520" cy="110" r="42" fill="#fff" stroke="${VINK}" stroke-width="4"/><text x="520" y="126" text-anchor="middle" ${fnt} font-size="46" fill="#FF4F8B" class="tick">20</text><path d="M520 68 v10 M520 152 v10" stroke="${VINK}" stroke-width="3"/></g>`,
+  zzzc:`<g class="prop float"><text x="330" y="190" ${fnt} font-size="40" fill="#fff" stroke="${VINK}" stroke-width="2" paint-order="stroke">Z</text><text x="364" y="160" ${fnt} font-size="30" fill="#fff" stroke="${VINK}" stroke-width="2" paint-order="stroke">z</text><text x="390" y="136" ${fnt} font-size="22" fill="#fff" stroke="${VINK}" stroke-width="2" paint-order="stroke">z</text></g>`,
+  bubbles:`<g class="prop">${[[300,150,26],[360,100,18],[420,140,32],[480,92,20],[540,142,28],[600,100,16],[250,100,14]].map(([x,y,r],i) => `<circle class="float" style="animation-delay:-${i*.35}s" cx="${x}" cy="${y}" r="${r}" fill="#E6F8FB" stroke="${VINK}" stroke-width="2.5"/><circle cx="${x - r/3}" cy="${y - r/3}" r="${r/5}" fill="#fff"/>`).join('')}</g>`,
+  splash:`<g class="prop">${[300,360,420,480,540].map((x,i) => `<path class="float" style="animation-delay:-${i*.3}s" d="M${x} 150 q-8 -30 0 -46 q10 16 0 46z" fill="#6FC9E8" stroke="${VINK}" stroke-width="3"/>`).join('')}</g>`,
+  swirl:`<g class="prop"><g class="spin" style="transform-origin:400px 110px"><path d="M400 110 a10 10 0 0 1 20 0 a24 24 0 0 1 -48 0 a40 40 0 0 1 80 0 a58 58 0 0 1 -116 0" stroke="#FFD23F" stroke-width="7" fill="none" stroke-linecap="round"/></g>${[[330,60],[470,56],[330,170],[480,170]].map(([x,y],i) => `<path class="float" style="animation-delay:-${i*.4}s" d="M${x} ${y-12} l4 9 l9 1 l-7 6 l2 9 l-8 -5 l-8 5 l2 -9 l-7 -6 l9 -1z" fill="#FFF7B3" stroke="${VINK}" stroke-width="2"/>`).join('')}</g>`,
+  globe:`<g class="prop"><circle cx="400" cy="112" r="52" fill="#6FC9E8" stroke="${VINK}" stroke-width="4"/><path d="M370 90 q16 -14 30 4 q-6 16 -22 12 z M410 118 q14 -8 22 8 q-12 14 -22 -8z" fill="#6DBA45" stroke="${VINK}" stroke-width="2.5"/><g class="spin" style="transform-origin:400px 112px"><circle cx="400" cy="52" r="9" fill="#FF4F8B" stroke="${VINK}" stroke-width="3"/><circle cx="400" cy="172" r="9" fill="#FFD23F" stroke="${VINK}" stroke-width="3"/></g></g>`,
+  heartw:`<g class="prop float"><path d="M400 150 C350 118 360 84 386 90 C394 92 400 100 400 100 C400 100 406 92 414 90 C440 84 450 118 400 150Z" fill="#FF4F8B" stroke="${VINK}" stroke-width="3.5"/></g>`,
+  sun:`<g class="prop float"><circle cx="120" cy="80" r="40" fill="#FFD95A" stroke="${VINK}" stroke-width="3.5"/><g stroke="${VINK}" stroke-width="3.5" stroke-linecap="round"><path d="M120 22 V8 M120 138 V152 M62 80 H48 M178 80 H192 M78 38 L68 28 M162 122 L172 132 M78 122 L68 132 M162 38 L172 28"/></g></g>`,
+  kite:`<g class="prop"><g class="float"><path d="M330 40 L362 78 L330 124 L298 78 Z" fill="#FF4F8B" stroke="${VINK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M330 40 V124 M298 78 H362" stroke="${VINK}" stroke-width="2.5"/><path d="M330 124 q-10 22 4 34 q-8 16 2 30" stroke="#FFD23F" stroke-width="5" fill="none" stroke-linecap="round"/></g><path d="M300 150 Q220 170 150 190" stroke="${VINK}" stroke-width="2.5" fill="none" stroke-dasharray="6 5"/></g>`,
+  rainpuddle:`<g class="prop"><path d="M110 40 q20 -22 44 -6 q22 -8 30 12 q18 4 10 18 H100 q-14 -8 10 -24z" fill="#E6E2FF" stroke="${VINK}" stroke-width="3" stroke-linejoin="round"/>${[120,150,180].map((x,i) => `<path class="float" style="animation-delay:-${i*.25}s" d="M${x} 78 l-5 16" stroke="#4C7FD9" stroke-width="5" stroke-linecap="round"/>`).join('')}<ellipse cx="210" cy="384" rx="44" ry="9" fill="#6FC9E8" stroke="${VINK}" stroke-width="3"/><ellipse cx="80" cy="386" rx="30" ry="7" fill="#6FC9E8" stroke="${VINK}" stroke-width="3"/></g>`,
+  books:`<g class="prop float"><rect x="60" y="128" width="84" height="16" rx="3" fill="#4C7FD9" stroke="${VINK}" stroke-width="3"/><rect x="66" y="110" width="74" height="16" rx="3" fill="#FF4F8B" stroke="${VINK}" stroke-width="3"/><rect x="72" y="92" width="62" height="16" rx="3" fill="#FFD23F" stroke="${VINK}" stroke-width="3"/><path d="M92 76 l10 -12 l10 12" stroke="${VINK}" stroke-width="3" fill="none"/></g>`,
+  ball:`<g class="prop"><circle class="float" cx="220" cy="120" r="34" fill="#FF8A3D" stroke="${VINK}" stroke-width="3.5"/><path d="M186 120 H254 M220 86 V154 M196 96 q24 24 48 0 M196 144 q24 -24 48 0" stroke="${VINK}" stroke-width="2.5" fill="none"/></g>`,
+  pawsbs:`<g class="prop" style="color:#F6E2B3">${[0,1,2,3,4,5].map(i => { const big = i % 2 === 0, w = big ? 34 : 18, h = big ? 26 : 14; return `<use href="#g-paw" x="${130 + i * 70}" y="${388 - h}" width="${w}" height="${h}"/>`; }).join('')}<text x="590" y="372" ${fnt} font-size="34" fill="#FF4F8B" stroke="${VINK}" stroke-width="2" paint-order="stroke">?</text></g>`,
+  clapstomp:`<g class="prop">${['👏','🦶','👏','🦶'].map((e, i) => `<text class="float" style="animation-delay:-${i*.3}s" x="${250 + i * 80}" y="${100 + (i % 2) * 24}" font-size="44">${e}</text>`).join('')}</g>`,
+  keytree:`<g class="prop"><path d="M560 168 V120" stroke="#8A5A2B" stroke-width="12" stroke-linecap="round"/><circle cx="540" cy="104" r="26" fill="#4FAE5B" stroke="${VINK}" stroke-width="3"/><circle cx="582" cy="108" r="24" fill="#4FAE5B" stroke="${VINK}" stroke-width="3"/><circle cx="560" cy="82" r="24" fill="#6DBA45" stroke="${VINK}" stroke-width="3"/><use href="#g-goldkey" x="520" y="168" width="48" height="26" class="float"/></g>`,
+  sunclue:`<g class="prop float"><circle cx="400" cy="100" r="46" fill="#FFD95A" stroke="${VINK}" stroke-width="3.5"/><circle cx="400" cy="100" r="62" fill="#FFD95A" opacity=".3"/><g stroke="${VINK}" stroke-width="3.5" stroke-linecap="round"><path d="M400 36 V20 M400 164 V180 M336 100 H320 M464 100 H480"/></g></g>`,
+  spots4:`<g class="prop"><text x="400" y="54" text-anchor="middle" ${fnt} font-size="40" fill="#fff" stroke="${VINK}" stroke-width="2" paint-order="stroke">3 + 4 = 7</text>${[0,1,2,3].map(i => `<circle class="pop" style="animation-delay:${.4 + i * .5}s" cx="${490 + (i % 2) * 40}" cy="${230 + Math.floor(i / 2) * 38}" r="12" fill="#2A3350" stroke="${VINK}" stroke-width="2"/>`).join('')}<path d="M650 180 l30 -26" stroke="${VINK}" stroke-width="7" stroke-linecap="round"/><path d="M650 180 l-6 8" stroke="#FF4F8B" stroke-width="7" stroke-linecap="round"/></g>`,
+  stars7:`<g class="prop">${Array.from({length:7}, (_, i) => `<path class="pop" style="animation-delay:${i * .35}s" d="M${210 + i * 56} 74 l6 14 l15 2 l-11 10 l3 15 l-13 -8 l-13 8 l3 -15 l-11 -10 l15 -2z" fill="#FFD23F" stroke="${VINK}" stroke-width="2.5"/>`).join('')}</g>`,
+  windows:`<g class="prop float"><path d="M310 150 V96 L400 44 L490 96 V150 Z" fill="#FFE7A3" stroke="${VINK}" stroke-width="3.5" stroke-linejoin="round"/>${[[330,104],[370,104],[430,104],[330,128],[370,128]].map(([x,y]) => `<rect x="${x}" y="${y}" width="24" height="18" fill="#BDE8FF" stroke="${VINK}" stroke-width="2.5"/>`).join('')}</g>`,
+  mixry:`<g class="prop">${blob(300, 110, 34, '#FF4F8B', 'mixl')}${blob(500, 110, 34, '#FFD23F', 'mixr')}<text x="400" y="122" text-anchor="middle" ${fnt} font-size="44" fill="#FF8A3D" stroke="${VINK}" stroke-width="2" paint-order="stroke">?</text></g>`,
+  orangesun:`<g class="prop"><circle cx="400" cy="100" r="50" fill="#FF8A3D" stroke="${VINK}" stroke-width="3.5" class="pop"/><g stroke="#FF8A3D" stroke-width="6" stroke-linecap="round" class="float"><path d="M400 28 V14 M400 172 V186 M328 100 H314 M472 100 H486 M350 50 L340 40 M450 150 L460 160 M350 150 L340 160 M450 50 L460 40"/></g></g>`,
+  bluepuddle:`<g class="prop"><ellipse cx="690" cy="386" rx="60" ry="10" fill="#4C7FD9" stroke="${VINK}" stroke-width="3"/><path class="float" d="M690 150 q-12 -26 0 -44 q12 18 0 44z" fill="#4C7FD9" stroke="${VINK}" stroke-width="3"/></g>`,
+  mixbyg:`<g class="prop">${blob(330, 110, 30, '#4C7FD9', 'mixl')}${blob(470, 110, 30, '#FFD23F', 'mixr')}<text x="400" y="122" text-anchor="middle" ${fnt} font-size="34" fill="#6DBA45" stroke="${VINK}" stroke-width="2" paint-order="stroke" class="pop" style="animation-delay:.8s">GREEN!</text></g>`,
+  mixbr:`<g class="prop">${blob(330, 110, 30, '#4C7FD9', 'float')}${blob(470, 110, 30, '#FF4F8B', 'float')}<text x="400" y="124" text-anchor="middle" ${fnt} font-size="44" fill="#fff" stroke="${VINK}" stroke-width="2" paint-order="stroke">?</text></g>`,
+  purple:`<g class="prop"><circle cx="400" cy="106" r="46" fill="#8B5CF6" stroke="${VINK}" stroke-width="3.5" class="pop"/><text x="400" y="120" text-anchor="middle" ${fnt} font-size="32" fill="#fff" class="pop">PURPLE!</text></g>`
+});
+// beats: which picture goes with which line (EP2 = this week's alternate episodes)
+const setB = (ep, k, o) => Object.assign(ep[k], o);
+// Cartoon or Real? (spoon and leaf)
+setB(EP2[0], 1, {p:'rock', a:{4:'bob'}}); setB(EP2[0], 2, {p:'leafspoon'});
+// Cartoon or Real? (stretch to the tree)
+setB(EP[0], 1, {p:'applehigh'}); setB(EP[0], 2, {p:'bump'});
+// Commodo's Flush Club
+setB(EP[1], 1, {p:'swoosh'}); setB(EP[1], 3, {p:'flush+suds+twenty'}); setB(EP[1], 4, {p:'suds+zzzc', a:{2:'sleep'}});
+// Story Lamp
+setB(EP[2], 1, {p:'swirl'}); setB(EP[2], 2, {p:'mango+globe'}); setB(EP[2], 3, {p:'globe+heartw'});
+// Rhyme Time
+['splash', 'flush', 'twenty+suds', 'bubbles', 'question', 'zzzc'].forEach((p, k) => EP[3][k].p = 'notes+' + p);
+setB(EP[3], 5, {a:{2:'sleep'}});
+// Big Little Debates (sunny or rainy, homework)
+setB(EP2[4], 1, {p:'kite+sun'}); setB(EP2[4], 2, {p:'rainpuddle'}); setB(EP[4], 1, {p:'books'}); setB(EP[4], 2, {p:'ball'});
+// Mission MyKey (paw patterns, golden key)
+setB(EP2[5], 1, {p:'pawsbs'}); setB(EP2[5], 2, {p:'clapstomp'}); setB(EP2[5], 4, {p:'keytree'}); setB(EP[5], 2, {p:'sunclue'});
+// Count with Dalmation
+setB(EP[7], 2, {p:'spots4'}); setB(EP[7], 3, {p:'stars7'}); setB(EP[7], 4, {p:'windows'});
+// Colour Splash: Animation really changes colour
+setB(EP[8], 0, {p:'mixry'}); setB(EP[8], 1, {p:'orangesun'});
+setB(EP[8], 2, {p:'bluepuddle', t:{4:'blue'}, t2:{4:'green'}, p2:'mixbyg', d2:3600});
+setB(EP[8], 3, {p:'mixbr', t:{4:'green'}}); setB(EP[8], 4, {p:'purple', t:{4:'purple'}});
+// body tints and the new actions
+function tintCast(m){
+  document.querySelectorAll('#onair .cast').forEach(g => g.classList.remove('tint-blue', 'tint-green', 'tint-purple'));
+  if (m) Object.entries(m).forEach(([c, k]) => { const g = document.querySelector(`#onair .cast[data-c="${c}"]`); if (g) g.classList.add('tint-' + k); });
+}
 
 /* ---------- Boot: the channel starts playing as soon as you arrive ---------- */
 /* Birthday week (17-24 Dec 2026): Myrah's cake sits at the very top of the page */
