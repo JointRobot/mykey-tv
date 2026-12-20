@@ -337,7 +337,7 @@ footer{margin-top:56px;padding-top:18px;border-top:3px dashed var(--ink-soft);co
 .rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
 /* Calmshet world */
 body.wfull{overflow:hidden}
-.wzoom{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px}.wzoom .btn{width:48px;height:48px;padding:0;font-size:1.5rem}.wzoom[hidden]{display:none}
+.wzoom{display:none!important;position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px}.wzoom .btn{width:48px;height:48px;padding:0;font-size:1.5rem}.wzoom[hidden]{display:none}
 #worldSvg{touch-action:none!important;cursor:grab}
 section[data-panel="world"] .gbox{position:relative}
 .paText{flex:1 1 100%;font-size:1.1rem;font-weight:600;line-height:1.4;margin:0 0 6px;text-align:left}.rcard{background:#fff;border:var(--edge);border-radius:12px;padding:6px 12px;font-size:.9rem;text-align:left}.rcard ol{margin:2px 0 0 18px;padding:0}
@@ -3007,7 +3007,7 @@ for (const l of Object.keys(T)){
 }
 // Tamil and Kannada show the English words for the world
 const WT = {
-en:{ sub:'A little village by the lake. Tap a place to go there, or tap the grass to walk!',
+en:{ sub:'A little village by the lake. Drag to look around. Tap a place to go there!',
   places:{house:'The big house: shows', cottage:'Bedtime cottage', table:'Paint table', cake:'Birthday cake', mountain:'Fire in the Mountain', lake:'Stone skimming', pool:'Pool', shop:'Ice-cream shop', paati:'Paati', appa:'Appa'},
   who:['Myrah','Kiyarah','Zefu'], back:'Back to the village', again:'Play again',
   poolMsg:'Splash! Everyone jumps in the pool!', paatiSay:['Come here, my darlings! Have you eaten?','Who wants a sweet? Shh, it’s our secret!'], appaSay:'Appa says: how about an ice cream?',
@@ -3018,7 +3018,7 @@ en:{ sub:'A little village by the lake. Tap a place to go there, or tap the gras
   ice:['Vanilla cone','Strawberry cone','Chocolate cone','Mango kulfi','Cassata slice','Banana sundae','Pista scoop','Rainbow sundae'],
   words:['Didindi!','Ching chang talan!','Bobbly woo!','Zimzam boing!','Kookaloo pop!','Wibble wobble!','Hippity hoppa!','Pitter patter pum!'],
   pops:['BOING!','SPLAT!','PLOP!','WHEEE!','ZOOM!','BLOOP!'] },
-hi:{ sub:'झील किनारे एक छोटा-सा गाँव। किसी जगह पर टैप करो और वहाँ चलो, या घास पर टैप करके चलाओ!',
+hi:{ sub:'झील किनारे एक छोटा-सा गाँव। इधर-उधर देखने के लिए खींचो। किसी जगह पर टैप करो!',
   places:{house:'बड़ा घर: शो', cottage:'सोने की कुटिया', table:'पेंटिंग की मेज़', cake:'जन्मदिन का केक', mountain:'पहाड़ में आग', lake:'पत्थर उछालो', pool:'स्विमिंग पूल', shop:'आइसक्रीम की दुकान', paati:'पाती', appa:'अप्पा'},
   who:['मायरा','कियारा','ज़ेफू'], back:'गाँव में वापस', again:'फिर से खेलो',
   poolMsg:'छपाक! सब पूल में कूद गए!', paatiSay:['आओ मेरे बच्चो! खाना खाया?','किसे मिठाई चाहिए? श्श, यह हमारा राज़ है!'], appaSay:'अप्पा कहते हैं: आइसक्रीम खाएँ?',
@@ -3391,7 +3391,8 @@ function wZoomAt(factor, clientX, clientY){
   const nx = p.x - (p.x - x0) * nw / w, ny = p.y - (p.y - y0) * nh / (WVB.h / wcam.z);
   wcam.z = zn; wcam.cx = nx + nw / 2; wcam.cy = ny + nh / 2; wApplyCam();
 }
-function wCamReset(){ wcam.z = 1; wcam.cx = WVB.x + WVB.w / 2; wcam.cy = WVB.y + WVB.h / 2; wApplyCam(); }
+const wStartZoom = () => { const r = $('#worldSvg').getBoundingClientRect(); return r.height > r.width * 1.1 ? 2 : 1; };
+function wCamReset(){ wcam.z = wStartZoom(); wcam.cx = WVB.x + WVB.w / 2; wcam.cy = WVB.y + WVB.h / 2; wApplyCam(); }
 (function(){
   const svg = $('#worldSvg'), ptrs = new Map(); let pinch = 0, moved = 0;
   svg.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY}); moved = 0; if (ptrs.size === 2){ const [a, b] = [...ptrs.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); } });
