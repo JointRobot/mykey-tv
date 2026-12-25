@@ -169,15 +169,17 @@ nav.jump a:hover{background:var(--pink-soft)}
 @keyframes mixL{to{transform:translateX(70px)}}@keyframes mixR{to{transform:translateX(-70px)}}
 @media (prefers-reduced-motion:reduce){.prop .sinkit,.prop .spin,.prop .pop,.prop .mixl,.prop .mixr,.cast.a-bob,.cast.a-sleep{animation:none}}
 
-.show[data-show="0"]{order:-2}
-.show[data-show="9"]{order:-1}
 .cast.dim{opacity:1}
 #goaBg{display:none!important}
 .cast[data-c="6"]{display:none}
 .cast[data-c="7"]{display:none}
 .bal-on .cast[data-c="7"]{display:inline}
+.xmas-on .cast[data-c="7"]{display:inline}
+.xmas-on .cast:not([data-c="0"]):not([data-c="1"]):not([data-c="7"]){display:none}
+@keyframes xfall{from{transform:translateY(-24px);opacity:.2}to{transform:translateY(70px);opacity:1}}
+.prop.xfall{animation:xfall 3.6s linear infinite}
+@media (prefers-reduced-motion:reduce){.prop.xfall{animation:none}}
 .bal-on .cast:not([data-c="0"]):not([data-c="7"]){display:none}
-.show[data-show="10"]{order:-3}
 .goa-on .cast[data-c="6"]{display:inline}
 .goa-on .cast:not([data-c="0"]):not([data-c="1"]):not([data-c="6"]){display:none}
 .bob{animation:bob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
@@ -1600,6 +1602,27 @@ for (const l of Object.keys(T)){
   t.roles = [...t.roles]; t.roles[7] = g.role; t.friends = [...t.friends]; t.friends[7] = g.friend;
 }
 
+/* ---------- Show 12: Christmas Surprise! (25 Dec 2026). Appended last, so it leads the line-up. ---------- */
+SHOWS.push({name:'Christmas Surprise!', cast:[0,1,7], mins:5, xmas:true});
+const XM = SHOWS.length - 1;
+EP[XM] = [{a:{1:'jump'},p:'xsnow'},{a:{0:'talk'},p:'xbells'},{a:{1:'talk'},p:'xlights'},{a:{0:'jump'},p:'xgift'},{a:{7:'jump'},p:'xgift'},{a:{0:'jump',1:'jump'},p:'xsnow+xstar'},{a:{1:'talk'},p:'xcard'},{a:{7:'talk'},p:'xstar'}];
+const XF = (x,y,r) => `<g transform="translate(${x} ${y})"><circle r="${r}" fill="#fff" stroke="#9CC3E6" stroke-width="1.5"/></g>`;
+PROPS.xsnow = `<g class="prop xfall">${Array.from({length:26},(_,i) => XF(290 + (i*53)%225, 20 + (i*37)%250, 4 + i%3)).join('')}</g>`;
+PROPS.xbells = `<g class="prop float">${[[368,40],[432,52]].map(([x,y]) => `<g transform="translate(${x} ${y})"><path d="M0 0 V14" stroke="#1F2A44" stroke-width="3"/><path d="M-16 44 Q-16 14 0 14 Q16 14 16 44 Z" fill="#FFD23F" stroke="#1F2A44" stroke-width="3"/><circle cx="0" cy="48" r="5" fill="#E8A800" stroke="#1F2A44" stroke-width="2"/></g>`).join('')}<text x="400" y="132" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="22" fill="#fff" stroke="#1F2A44" stroke-width="2" paint-order="stroke">jingle jingle</text></g>`;
+PROPS.xlights = `<g class="prop float">${Array.from({length:9},(_,i) => `<circle cx="${296+i*26}" cy="${70+Math.sin(i/8*Math.PI)*26}" r="7" fill="${['#FF4F7B','#FFD23F','#4DA3FF','#7AD3A5'][i%4]}" stroke="#1F2A44" stroke-width="2"/>`).join('')}</g>`;
+PROPS.xgift = `<g class="prop float"><rect x="352" y="238" width="96" height="78" rx="6" fill="#E8324A" stroke="#1F2A44" stroke-width="4"/><rect x="342" y="222" width="116" height="24" rx="6" fill="#FF5A6E" stroke="#1F2A44" stroke-width="4"/><rect x="390" y="222" width="20" height="94" fill="#FFD23F" stroke="#1F2A44" stroke-width="3"/><path d="M400 222 Q372 186 362 214 Q384 226 400 222 Q416 226 438 214 Q428 186 400 222Z" fill="#FFD23F" stroke="#1F2A44" stroke-width="3"/></g>`;
+PROPS.xstar = `<g class="prop float"><path d="${starPath(400,62,22)}" fill="#FFD23F" stroke="#1F2A44" stroke-width="3.5"/><circle cx="400" cy="62" r="36" fill="#FFF3A3" opacity=".35"/></g>`;
+PROPS.xcard = `<g class="prop float"><rect x="338" y="150" width="124" height="96" rx="8" fill="#fff" stroke="#1F2A44" stroke-width="4" transform="rotate(-5 400 198)"/><path d="M400 222 C366 196 384 170 400 188 C416 170 434 196 400 222Z" fill="#FF4F7B" stroke="#1F2A44" stroke-width="3" transform="rotate(-5 400 198)"/></g>`;
+const XMAS = {
+en:{ skill:'Giving and surprises', show:'It is Christmas morning on Rangoli Island! Bells jingle, the tree lights up and a big red box is waiting with two surprises. Can you spot the golden star?', ep:["Kiyarah: Myrah, wake up! Look outside, it is snowing! It is Christmas morning!", "Myrah: Shh, listen. Jingle, jingle, jingle! Are those bells on the roof?", "Kiyarah: The tree lights just came on all by themselves! Twinkle, twinkle, twinkle!", "Myrah: Look, a big red box with our names on it! Surprise number one!", "Appa: Ho ho ho! Merry Christmas, girls! Count with me and open it. One, two, three!", "Pop! Out bursts a shower of soft snow and one little golden star. Surprise number two!", "Kiyarah: Appa, we made a surprise for you too! A card, because giving is the best part of Christmas.", "Appa: Merry Christmas, my darlings. Appa loves you. Can you spot the golden star on the tree?"] },
+hi:{ skill:'देना और सरप्राइज़', show:'रंगोली द्वीप पर क्रिसमस की सुबह है! घंटियाँ बज रही हैं, पेड़ जगमगा उठा है और एक बड़े लाल डिब्बे में दो सरप्राइज़ छिपे हैं। क्या तुम्हें सुनहरा तारा दिखेगा?', ep:["कियारा: मायरा, उठो! बाहर देखो, बर्फ़ गिर रही है! आज क्रिसमस की सुबह है!", "मायरा: श्श, सुनो। छन-छन-छन! क्या छत पर घंटियाँ बज रही हैं?", "कियारा: देखो, पेड़ की बत्तियाँ अपने आप जल गईं! झिलमिल, झिलमिल, झिलमिल!", "मायरा: देखो, एक बड़ा लाल डिब्बा, उस पर हमारे नाम लिखे हैं! पहला सरप्राइज़!", "अप्पा: हो हो हो! क्रिसमस मुबारक, बच्चियो! मेरे साथ गिनो और खोलो। एक, दो, तीन!", "पॉप! डिब्बे से नरम बर्फ़ की बौछार और एक नन्हा सुनहरा तारा निकला। दूसरा सरप्राइज़!", "कियारा: अप्पा, हमने भी आपके लिए सरप्राइज़ बनाया है! एक कार्ड, क्योंकि देना क्रिसमस का सबसे अच्छा हिस्सा है।", "अप्पा: क्रिसमस मुबारक, मेरी गुड़ियो। अप्पा तुमसे प्यार करते हैं। क्या तुम्हें पेड़ पर सुनहरा तारा दिखता है?"] }
+};
+for (const l of Object.keys(T)){
+  const g = XMAS[l] || XMAS.en, t = T[l];
+  t.skills[XM] = g.skill; t.shows[XM] = g.show; t.ep[XM] = g.ep;
+}
+for (const l of ['en','hi']) for (let i = 0; i < 8; i++) AUDIO[l]['ep' + XM + '_' + i] = 'audio/' + l + '/ep' + XM + '_' + i + '.mp3';
+
 /* ---------- Weekly 2026-11-29: bedtime story 5 (Commodo) + a second Cartoon or Real? episode ---------- */
 // Tamil and Kannada are not yet supported for these two: those languages show the English text.
 const KOMODO_STORY = {"en": {"t": "Commodo’s Last Flush of the Day", "c": "Sleepy Commodo", "p": ["Lights low. Appa opens the big blue book. “Tonight’s story is about a sleepy dragon,” he says.", "At Flush Falls the stars were out, and Commodo gave a long, slow yawn. “One last flush,” he said, “and then bed.”", "He pressed the button very gently. Flush! The water went round and round and round. Commodo watched it, round and round, until his eyes felt heavy.", "Next came washing. Soap on his paws, rub, rub, rub. Little bubbles floated up into the moonlight. Commodo counted them slowly. One… two… three…", "Flush, wash, whoosh. Commodo curled up on a soft bed of towels beside the quiet falls, tucked in his tail and closed his eyes. Goodnight, Commodo.", "Kiyarah is already asleep. Myrah whispers, “Appa, why do we need soap? Why not just water?” “Many germs cling to the oily bits on our skin. Soap loosens them, so the water can carry them away.”", "Appa tucks the blanket in. “Appa loves you.” Lights off."]}, "hi": {"t": "कमोडो का दिन का आख़िरी फ़्लश", "c": "सोता कमोडो", "p": ["रोशनी धीमी। अप्पा बड़ी नीली किताब खोलते हैं। \"आज की कहानी एक नींद में डूबे ड्रैगन की है,\" वे कहते हैं।", "फ़्लश फ़ॉल्स पर तारे निकल आए थे। कमोडो ने एक लंबी, धीमी जम्हाई ली। \"बस एक आख़िरी फ़्लश,\" वह बोला, \"और फिर सोने चलें।\"", "उसने धीरे से बटन दबाया। फ़्लश! पानी गोल-गोल, गोल-गोल घूमता रहा। उसे देखते-देखते कमोडो की पलकें भारी होने लगीं।", "अब हाथ धोने की बारी थी। पंजों पर साबुन लगाया, और मला, मला, मला। नन्हे बुलबुले उड़कर चाँदनी में चमकने लगे। कमोडो ने धीरे-धीरे उन्हें गिना। एक… दो… तीन…", "फ़्लश, धोओ, वूश। शांत झरने के पास, तौलियों के नरम बिस्तर पर कमोडो गोल होकर लेट गया। उसने पूँछ समेटी और आँखें मूँद लीं। शुभ रात्रि, कमोडो।", "कियारा तो सो चुकी है। मायरा धीरे से पूछती है, \"अप्पा, साबुन क्यों ज़रूरी है? सिर्फ़ पानी क्यों नहीं?\" \"बहुत-से कीटाणु हमारी त्वचा की चिकनाई से चिपके रहते हैं। साबुन उन्हें ढीला कर देता है, फिर पानी उन्हें बहा ले जाता है।\"", "अप्पा कंबल ठीक करते हैं। \"अप्पा तुमसे बहुत प्यार करते हैं।\" बत्ती बंद।"]}};
@@ -1669,7 +1692,7 @@ function startShow(i){
   $('#props').innerHTML = ''; act(null); tintCast(null);
   $('#nightVeil').setAttribute('opacity', 0);
   $('#tvAlt').hidden = true; $('#tvAlt').innerHTML = '';
-  $('#onair').classList.toggle('goa-on', !!s.goa); $('#onair').classList.toggle('bal-on', !!s.bal);
+  $('#onair').classList.toggle('goa-on', !!s.goa); $('#onair').classList.toggle('bal-on', !!s.bal); $('#onair').classList.toggle('xmas-on', !!s.xmas);
   setScene(TV.show === 6 ? null : ((onEp2(TV.show) ? BG2 : BGMAP)[TV.show] || [])[0]);
   setCastFocus(s.cast);
   if (!reduceMotion) document.querySelectorAll('#onair .cast:not(.dim)').forEach((g,k) => { g.classList.remove('enter'); void g.getBoundingClientRect(); g.style.animationDelay = (k*.14) + 's'; g.classList.add('enter'); setTimeout(() => { g.classList.remove('enter'); g.style.animationDelay = ''; }, 1500 + k*140); });
@@ -2978,6 +3001,19 @@ const BGMAP = {
   10:['night','night','night','balroom','balroom','balroom']
 };
 SC.balroom = () => SC.room() + Array.from({length:46}, (_,i) => balSvg(20 + (i*67)%780, 60 + (i*41)%300, 22 + (i%4)*5, BAL_C[i%7])).join('');
+
+const xmasScene = lit => `<rect width="800" height="400" fill="${lit?'#FBEBDD':'#DCD3E6'}"/><rect y="300" width="800" height="100" fill="#C98F5B"/><path d="M0 300 H800" stroke="#1F2A44" stroke-width="4"/>
+<g><rect x="40" y="36" width="150" height="116" fill="#BFE3F7" stroke="#1F2A44" stroke-width="5"/><path d="M115 36 V152 M40 94 H190" stroke="#1F2A44" stroke-width="4"/><g fill="#fff">${Array.from({length:14},(_,i)=>`<circle cx="${52+(i*29)%130}" cy="${46+(i*41)%100}" r="3.5"/>`).join('')}</g></g>
+<g><rect x="610" y="36" width="150" height="116" fill="#BFE3F7" stroke="#1F2A44" stroke-width="5"/><path d="M685 36 V152 M610 94 H760" stroke="#1F2A44" stroke-width="4"/><g fill="#fff">${Array.from({length:14},(_,i)=>`<circle cx="${622+(i*31)%130}" cy="${48+(i*37)%100}" r="3.5"/>`).join('')}</g></g>
+<path d="M0 22 Q100 52 200 22 T400 22 T600 22 T800 22" fill="none" stroke="#2E9B57" stroke-width="10"/><g fill="#E8324A" stroke="#1F2A44" stroke-width="2.5">${[0,200,400,600,800].map(x=>`<circle cx="${x}" cy="22" r="9"/>`).join('')}</g>
+<rect x="388" y="318" width="24" height="26" fill="#7A522C" stroke="#1F2A44" stroke-width="3"/>
+<path d="M400 62 L338 150 H462 Z" fill="#2E9B57" stroke="#1F2A44" stroke-width="4" stroke-linejoin="round"/><path d="M400 110 L324 222 H476 Z" fill="#35AE63" stroke="#1F2A44" stroke-width="4" stroke-linejoin="round"/><path d="M400 168 L310 322 H490 Z" fill="#2E9B57" stroke="#1F2A44" stroke-width="4" stroke-linejoin="round"/>
+${[[372,128],[428,138],[352,196],[400,186],[448,200],[336,282],[384,262],[436,276],[470,306]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="7" fill="${lit?['#FF4F7B','#FFD23F','#4DA3FF','#fff'][i%4]:'#9A94A8'}" stroke="#1F2A44" stroke-width="2.5"/>`).join('')}
+<g stroke="#1F2A44" stroke-width="3.5"><rect x="288" y="312" width="42" height="34" rx="4" fill="#4DA3FF"/><rect x="474" y="318" width="38" height="28" rx="4" fill="#FFD23F"/><rect x="700" y="312" width="50" height="40" rx="4" fill="#9B7BE0"/><rect x="746" y="326" width="36" height="26" rx="4" fill="#FF8FB5"/></g>
+<g stroke="#1F2A44" stroke-width="3"><path d="M309 312 V346 M288 329 H330" /><path d="M493 318 V346 M474 332 H512"/><path d="M725 312 V352 M700 332 H750"/></g>`;
+SC.xmas = () => xmasScene(true);
+SC.xmasdim = () => xmasScene(false);
+BGMAP[XM] = ['xmasdim','xmasdim','xmas','xmas','xmas','xmas','xmas','xmas'];
 let curScene = null;
 function setScene(name){
   if (name === curScene) return; curScene = name;
