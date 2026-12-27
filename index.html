@@ -1659,6 +1659,43 @@ PROPS.sunrain = `<g class="prop float"><g stroke="#1F2A44" stroke-width="3" stro
 const EP2_LINES_4 = {"en": ["Professor Flance: Today’s big little question: which is more fun, a sunny day or a rainy day?", "Myrah: Sunny, because my kite can fly high! Run on the spot with me, and hold your pretend string tight.", "Kiyarah: Rainy, because I can splash in puddles! Stamp your feet with me. Splish, splash!", "Professor Flance: Now it’s your turn. Sunny or rainy? Say your answer, and then say because. We will wait.", "Two answers, and both have a good reason! Off-screen task: ask a grown-up which one they like, and listen to their because."], "hi": ["प्रोफ़ेसर फ़्लांस: आज का छोटा-सा बड़ा सवाल: धूप वाला दिन ज़्यादा मज़ेदार होता है, या बारिश वाला?", "मायरा: धूप वाला! क्योंकि तब मेरी पतंग ऊँची उड़ती है। मेरे साथ अपनी जगह पर दौड़ो, और झूठ-मूठ की डोर कसकर पकड़ो।", "कियारा: बारिश वाला! क्योंकि तब मैं पानी में छप-छप कर सकती हूँ। मेरे साथ पैर पटको। छप, छपाक!", "प्रोफ़ेसर फ़्लांस: अब तुम्हारी बारी। धूप या बारिश? अपना जवाब बताओ, और फिर बोलो, क्योंकि… हम इंतज़ार करेंगे।", "दो जवाब, और दोनों के पास अच्छी वजह है! घर पर करना: किसी बड़े से पूछो कि उन्हें क्या पसंद है, और उनकी \"क्योंकि\" ध्यान से सुनो।"]};
 for (const l of Object.keys(T)){ T[l].ep2x = T[l].ep2x || {}; T[l].ep2x[4] = EP2_LINES_4[l] || EP2_LINES_4.en; }
 
+/* ---------- Weekly 2026-12-27: bedtime story 8 (the seed) + a new show, Feelings Faces ---------- */
+// Tamil and Kannada are not yet supported for these two: those languages show the English text.
+const SEED_STORY = {"en": {"t": "The Little Seed Who Waited", "c": "Beeju the seed", "p": ["Lights low. Appa opens the big blue book. “Tonight’s story is about a very small seed,” he says.", "Deep under the garden, in the dark, soft soil, a little seed called Beeju lay snug. “Is it time to grow?” she whispered. The soil said, “Not yet, little one. Wait a little.”", "The wind rushed over the garden. “Come and play!” it called. “Not yet,” said Beeju, with a smile. “I’m waiting.” So the wind hummed a lullaby and floated on.", "Then came the rain. Tip, tip, tip! The cool drops soaked down into the soil, and Beeju took one long, happy drink. She felt warm and cosy all over.", "The Moon peeked down. “Growing takes time, Beeju. Rest now. Tomorrow’s sky is yours.” Tiny roots stretched out like toes, a tiny green curl said hello, and Beeju smiled and fell fast asleep.", "Kiyarah is already asleep. Myrah whispers, “Appa, is there really a baby plant inside a seed?” “Yes. Inside every seed is a tiny baby plant, with a little packed lunch beside it. When it gets water and warmth, it wakes up.”", "Appa tucks the blanket in. “Appa loves you.” Lights off."]}, "hi": {"t": "नन्हा बीज जिसने इंतज़ार किया", "c": "बीजू बीज", "p": ["रोशनी धीमी। अप्पा बड़ी नीली किताब खोलते हैं। \"आज की कहानी एक नन्हे-से बीज की है,\" वे कहते हैं।", "बगीचे के नीचे, गहरी और नरम मिट्टी में, बीजू नाम का एक नन्हा बीज दुबका था। \"क्या अब मेरे उगने का समय हो गया?\" उसने फुसफुसाकर पूछा। मिट्टी बोली, \"अभी नहीं, नन्ही बीजू। थोड़ा इंतज़ार करो।\"", "हवा बगीचे के ऊपर से दौड़ती आई। \"आओ, मेरे साथ खेलो!\" वह बोली। \"अभी नहीं,\" बीजू ने मुस्कुराकर कहा। \"मैं इंतज़ार कर रही हूँ।\" तो हवा ने लोरी गुनगुनाई और आगे बढ़ गई।", "फिर बारिश आई। टिप, टिप, टिप! ठंडी बूँदें मिट्टी में उतर गईं, और बीजू ने एक लंबा, मीठा घूँट पिया। उसे सब तरफ़ गरमाहट और आराम लगा।", "चाँद ने झाँककर कहा, \"बढ़ने में समय लगता है, बीजू। अब आराम करो। कल का आसमान तुम्हारा है।\" नन्ही जड़ें पैरों की उँगलियों की तरह फैलीं, एक नन्हे हरे पत्ते ने नमस्ते कहा, और बीजू मुस्कुराकर गहरी नींद सो गई।", "कियारा तो सो चुकी है। मायरा धीरे से पूछती है, \"अप्पा, क्या सच में बीज के अंदर एक नन्हा पौधा होता है?\" \"हाँ। हर बीज के अंदर एक नन्हा पौधा सोया होता है, और उसके पास खाने का छोटा-सा डिब्बा भी होता है। पानी और गरमाहट मिलते ही वह जाग जाता है।\"", "अप्पा कंबल ठीक करते हैं। \"अप्पा तुमसे बहुत प्यार करते हैं।\" बत्ती बंद।"]}};
+for (const l of Object.keys(T)) T[l].moreStories = [...T[l].moreStories, SEED_STORY[l] || SEED_STORY.en];
+const SEED_N = T.en.moreStories.length; // this story's number: its clips are s<SEED_N>_<page>
+// New show, appended last so it leads the line-up. Learning goal: name a feeling and show it with your face; every feeling is okay.
+SHOWS.push({name:'Feelings Faces', cast:[0,1,3], mins:5});
+const FC = SHOWS.length - 1;
+EP[FC] = [{a:{1:'jump'},p:'ffhappy'},{a:{0:'jump'},p:'ffwow'},{a:{1:'talk',3:'sleep'},p:'ffsleepy'},{a:{0:'talk'},p:'ffsad'},{a:{1:'jump',0:'jump'},p:'ffall'}];
+const FFACE = (x, y, r, mood) => {
+  const K = '#1F2A44', fill = {happy:'#FFD95A', wow:'#FFB36B', sleepy:'#B9D3F2', sad:'#A9C7EA'}[mood];
+  const eyes = {happy:`<path d="M-${r*.38} -${r*.12} q${r*.14} -${r*.2} ${r*.28} 0 M${r*.1} -${r*.12} q${r*.14} -${r*.2} ${r*.28} 0" stroke="${K}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+    wow:`<circle cx="-${r*.26}" cy="-${r*.1}" r="${r*.15}" fill="#fff" stroke="${K}" stroke-width="3"/><circle cx="${r*.26}" cy="-${r*.1}" r="${r*.15}" fill="#fff" stroke="${K}" stroke-width="3"/><circle cx="-${r*.26}" cy="-${r*.1}" r="${r*.06}" fill="${K}"/><circle cx="${r*.26}" cy="-${r*.1}" r="${r*.06}" fill="${K}"/>`,
+    sleepy:`<path d="M-${r*.4} -${r*.08} h${r*.28} M${r*.12} -${r*.08} h${r*.28}" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`,
+    sad:`<circle cx="-${r*.26}" cy="-${r*.1}" r="${r*.07}" fill="${K}"/><circle cx="${r*.26}" cy="-${r*.1}" r="${r*.07}" fill="${K}"/><path d="M-${r*.4} -${r*.3} l${r*.26} -${r*.08} M${r*.4} -${r*.3} l-${r*.26} -${r*.08}" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`}[mood];
+  const mouth = {happy:`<path d="M-${r*.32} ${r*.2} q${r*.32} ${r*.38} ${r*.64} 0" stroke="${K}" stroke-width="4" fill="#fff" stroke-linecap="round"/>`,
+    wow:`<ellipse cx="0" cy="${r*.38}" rx="${r*.14}" ry="${r*.2}" fill="${K}"/>`,
+    sleepy:`<ellipse cx="0" cy="${r*.36}" rx="${r*.15}" ry="${r*.19}" fill="${K}"/>`,
+    sad:`<path d="M-${r*.26} ${r*.46} q${r*.26} -${r*.26} ${r*.52} 0" stroke="${K}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M${r*.36} ${r*.06} q-4 ${r*.2} 0 ${r*.28} q4 -${r*.08} 0 -${r*.28}z" fill="#6FC9E8" stroke="${K}" stroke-width="2"/>`}[mood];
+  return `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${fill}" stroke="${K}" stroke-width="4"/>${eyes}${mouth}</g>`;
+};
+const FFLABEL = (x, y, txt) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="30" fill="#fff" stroke="#1F2A44" stroke-width="2" paint-order="stroke">${txt}</text>`;
+PROPS.ffhappy = `<g class="prop float">${FFACE(400, 112, 52, 'happy')}${FFLABEL(400, 200, 'Happy')}</g>`;
+PROPS.ffwow = `<g class="prop float">${FFACE(400, 112, 52, 'wow')}${FFLABEL(400, 200, 'Surprised')}</g>`;
+PROPS.ffsleepy = `<g class="prop float">${FFACE(400, 112, 52, 'sleepy')}${FFLABEL(400, 200, 'Sleepy')}<text x="462" y="76" font-family="Baloo 2,sans-serif" font-weight="800" font-size="28" fill="#fff" stroke="#1F2A44" stroke-width="2" paint-order="stroke">z</text><text x="484" y="52" font-family="Baloo 2,sans-serif" font-weight="800" font-size="22" fill="#fff" stroke="#1F2A44" stroke-width="2" paint-order="stroke">z</text></g>`;
+PROPS.ffsad = `<g class="prop float">${FFACE(400, 112, 52, 'sad')}${FFLABEL(400, 200, 'Sad')}</g>`;
+PROPS.ffall = `<g class="prop float">${['happy','wow','sleepy','sad'].map((m, i) => FFACE(292 + i * 72, 112, 30, m)).join('')}</g>`;
+const FEEL = {"en": {"skill": "Feelings", "show": "Kiyarah and Myrah play Feelings Faces! One makes a face, and you say the feeling: happy, surprised, sleepy, sad. Every feeling is okay!", "ep": ["Kiyarah: Let’s play Feelings Faces! I make a face, and you say the feeling. Here is my first one: a big, big smile!", "Myrah: That’s happy! My turn. Eyes wide, mouth round, ooooh! Which feeling is this? Surprised! Now you make a surprised face.", "Kiyarah: Now a slow, sleepy face. Yaaawn. Sleepy! Even Dalmation is yawning. Boing! He flopped right over.", "Myrah: Now a sad face. The corners of the mouth go down. It is okay to feel sad. Every feeling is okay, and a hug helps.", "Kiyarah: Happy, surprised, sleepy and sad. You know four feelings now! Off-screen task: find a mirror with a grown-up, make each face, and say its name."]}, "hi": {"skill": "भावनाएँ", "show": "कियारा और मायरा खेलती हैं फ़ीलिंग्स फ़ेसेज़! एक चेहरा बनाती है, और तुम भावना का नाम बताओ: खुश, हैरान, उनींदा, उदास। हर भावना ठीक है!", "ep": ["कियारा: चलो भावनाओं वाले चेहरे का खेल खेलें! मैं चेहरा बनाऊँगी, और तुम बताओगे कि कैसा महसूस हो रहा है। यह रहा मेरा पहला चेहरा: एक बड़ी-सी मुस्कान!", "मायरा: यह है खुश! अब मेरी बारी। आँखें बड़ी, मुँह गोल, ओह! यह कौन-सी भावना है? हैरान! अब तुम हैरान चेहरा बनाओ।", "कियारा: अब एक धीमा, उनींदा चेहरा। आऽऽऽ, जम्हाई। उनींदा! डालमेशन भी जम्हाई ले रहा है। बोइंग! वह तो लुढ़क ही गया।", "मायरा: अब उदास चेहरा। मुँह के कोने नीचे। उदास होना ठीक है। हर भावना ठीक है, और गले लगने से अच्छा लगता है।", "कियारा: खुश, हैरान, उनींदा और उदास। अब तुम चार भावनाएँ जान गए! स्क्रीन के बाहर का काम: किसी बड़े के साथ आईने के पास जाओ, हर चेहरा बनाओ और उसका नाम बोलो।"]}};
+for (const l of Object.keys(T)){
+  const g = FEEL[l] || FEEL.en, t = T[l];
+  t.skills[FC] = g.skill; t.shows[FC] = g.show; t.ep[FC] = g.ep;
+}
+for (const l of ['en','hi']){
+  for (let i = 0; i < 5; i++) AUDIO[l]['ep' + FC + '_' + i] = 'audio/' + l + '/ep' + FC + '_' + i + '.mp3';
+  for (let i = 0; i < 7; i++) AUDIO[l]['s' + SEED_N + '_' + i] = 'audio/' + l + '/s' + SEED_N + '_' + i + '.mp3';
+}
+
 const NEWEST = SHOWS.length - 1;
 const SHOW_ORDER = SHOWS.map((_, i) => i).reverse(); // newest first, always: new shows are appended to SHOWS and lead the line-up automatically
 const showNav = d => SHOW_ORDER[(SHOW_ORDER.indexOf(TV.show) + d + SHOW_ORDER.length) % SHOW_ORDER.length];
@@ -2541,7 +2578,7 @@ $('#newIdea').onclick = () => { idea = (idea + 1) % ideasOf(T[lang]).length; dra
 
 /* Appa Loves You: bedroom -> story -> bedroom */
 let story = 0;
-const storySvg = p => [storySvg0, mangoSvg, rainSvg, goaSvg, komodoSvg, shadowSvg, snailSvg][story](p);
+const storySvg = p => [storySvg0, mangoSvg, rainSvg, goaSvg, komodoSvg, shadowSvg, snailSvg, seedSvg][story](p);
 function starPath(cx, cy, r){ let d=''; for (let i=0;i<10;i++){ const rr = i%2 ? r*.45 : r, a = -Math.PI/2 + i*Math.PI/5; d += (i?'L':'M') + (cx+Math.cos(a)*rr).toFixed(1) + ' ' + (cy+Math.sin(a)*rr).toFixed(1); } return d+'Z'; }
 function bedroomSvg(p){
   const off = p === 6, asleepK = p >= 5;
@@ -2751,6 +2788,36 @@ function snailSvg(p){
     ${NIGHT_BG}${moon}
     <path d="M0 340 Q200 300 400 330 Q600 300 800 336 L800 400 L0 400 Z" fill="#2F4A5C"/>
     ${tuft(40)}${tuft(110)}${tuft(660)}${tuft(730)}
+    ${body}
+  </svg>`;
+}
+
+function seedSvg(p){
+  const K = '#1F2A44';
+  const moon = `<circle cx="690" cy="70" r="38" fill="#FFF3C4" stroke="#0F1230" stroke-width="3"/><path d="M674 68 q6 5 12 0 M696 68 q6 5 12 0 M680 84 q10 8 20 0" stroke="#8A7A40" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  // Beeju the seed: a round brown seed with a face; (x, y) is its middle
+  const seed = (x, y, k, mood) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 -42 C34 -42 42 -6 34 20 C26 44 -26 44 -34 20 C-42 -6 -34 -42 0 -42Z" fill="#C98F55" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><path d="M-14 -26 q6 -10 16 -10" stroke="#E8BC86" stroke-width="4" fill="none" stroke-linecap="round"/>${mood === 'sleep'
+    ? `<path d="M-16 -2 q6 5 12 0 M6 -2 q6 5 12 0" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-6 14 q6 6 12 0" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`
+    : `<circle cx="-10" cy="-3" r="4.2" fill="${K}"/><circle cx="12" cy="-3" r="4.2" fill="${K}"/><path d="M-7 12 q8 ${mood === 'wait' ? 3 : 9} 16 0" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`}</g>`;
+  const grass = [30, 110, 250, 560, 660, 740].map(x => `<path d="M${x} 176 q2 -22 -6 -32 M${x+8} 176 q0 -26 6 -38 M${x+16} 176 q0 -18 10 -26" stroke="#6DBA45" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('');
+  const soil = `<path d="M0 176 H800 V400 H0Z" fill="#6B4630"/><path d="M0 176 Q200 160 400 174 Q600 160 800 176" fill="#4E8F33" stroke="#0F1230" stroke-width="3"/>${[[80,260],[200,330],[330,370],[520,350],[640,290],[730,360],[460,240]].map(([x,y]) => `<ellipse cx="${x}" cy="${y}" rx="14" ry="8" fill="#7E5740"/>`).join('')}`;
+  let body, label;
+  if (p === 1){
+    label = 'Beeju the little seed lying snug in the dark soil under the garden';
+    body = seed(400, 300, 1.5, 'wait') + `<g font-family="Baloo 2,sans-serif" font-weight="800" fill="#E8D9BC"><text x="530" y="270" font-size="26">not yet…</text></g>`;
+  } else if (p === 2){
+    label = 'The wind blowing over the garden while Beeju the seed waits below';
+    body = `<g stroke="#C9C6F0" stroke-width="5" fill="none" stroke-linecap="round" class="float"><path d="M120 70 q60 -24 120 0 q30 12 56 -6"/><path d="M200 112 q70 -20 150 4 q36 10 60 -4"/><path d="M80 130 q50 -16 100 0"/></g><path d="M520 90 q10 -10 22 -4 q-6 12 -22 4z" fill="#7BC862" stroke="${K}" stroke-width="2" class="float"/>` + seed(400, 300, 1.5, 'wait');
+  } else if (p === 3){
+    label = 'Rain falling on the garden and soaking into the soil, Beeju the seed smiling';
+    body = Array.from({length:14}, (_,i) => `<path class="float" style="animation-delay:-${(i*.27).toFixed(2)}s" d="M${60 + i*55} ${40 + (i*37)%90} l-6 22" stroke="#8FC8FF" stroke-width="5" stroke-linecap="round"/>`).join('') + `<path d="M330 190 V240 M400 190 V230 M470 190 V240" stroke="#8FC8FF" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>` + seed(400, 300, 1.5, 'smile');
+  } else {
+    label = 'Beeju asleep with tiny roots and a tiny green curl, the Moon smiling above';
+    body = `<circle cx="400" cy="270" r="110" fill="#FFE7A3" opacity=".14"/><path d="M400 250 V176 q-2 -34 22 -38 q22 0 20 20 q-16 -4 -24 8" stroke="#4E8F33" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M416 140 q12 -12 24 -4 q-8 14 -24 4z" fill="#6DBA45" stroke="${K}" stroke-width="2"/><path d="M380 336 q-30 20 -50 14 M400 342 V374 M420 336 q30 20 50 14" stroke="#E8D9BC" stroke-width="5" fill="none" stroke-linecap="round"/>` + seed(400, 296, 1.5, 'sleep') + `<g font-family="Baloo 2,sans-serif" font-weight="800" fill="#C9C6F0"><text x="480" y="262" font-size="30">z</text><text x="504" y="232" font-size="23">z</text></g>`;
+  }
+  return `<svg viewBox="0 0 800 400" role="img" aria-label="${label}">
+    ${NIGHT_BG}${moon}
+    ${soil}${grass}
     ${body}
   </svg>`;
 }
@@ -3014,6 +3081,7 @@ ${[[372,128],[428,138],[352,196],[400,186],[448,200],[336,282],[384,262],[436,27
 SC.xmas = () => xmasScene(true);
 SC.xmasdim = () => xmasScene(false);
 BGMAP[XM] = ['xmasdim','xmasdim','xmas','xmas','xmas','xmas','xmas','xmas'];
+BGMAP[FC] = ['room','room','night','room','garden'];
 let curScene = null;
 function setScene(name){
   if (name === curScene) return; curScene = name;
@@ -3026,7 +3094,7 @@ const sparkleBurst = (x,y) => `<g class="spk">${Array.from({length:9},(_,i)=>{co
 /* ---------- Dynamic touches for story pages (breathing characters, twinkling stars, drifting weather) ---------- */
 const rnd = (a,b) => a + Math.random()*(b-a);
 function storyAmbient(key, p){
-  const night = key === 'bed' || key === 0 || key === 4 || key === 5 || key === 6 || (key === 3 && p === 4);
+  const night = key === 'bed' || key === 0 || key === 4 || key === 5 || key === 6 || key === 7 || (key === 3 && p === 4);
   let s = '';
   const ff = n => Array.from({length:n},(_,i)=>`<circle class="ff" style="animation-delay:-${(i*1.3).toFixed(1)}s;--dx:${Math.round(rnd(-40,40))}px" cx="${Math.round(rnd(40,760))}" cy="${Math.round(rnd(190,330))}" r="3" fill="#FFF3A3"/>`).join('');
   if (key === 0 && p >= 1 && p <= 3) s += `<path class="shoot" d="M780 20 L700 60" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
